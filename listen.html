@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把声音拆开听 · 七水之都 06:41</title>
+<style>
+:root{color-scheme:dark;--ink:#f5efdf;--muted:#a7bdb8;--dark:#082830;--line:#ffffff33;--sun:#f8bd73}
+*{box-sizing:border-box}body{background:var(--dark);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft Yahei",sans-serif;margin:0}body>div{max-width:1420px;margin:auto;padding:0 5vw 35px}
+header,nav,.controls,.label,.gain,.pitch{display:flex;align-items:center}header,.pitch{justify-content:space-between}header{border-bottom:1px solid var(--line);padding:24px 0 20px}header>a{font-weight:650;letter-spacing:.14em;font-size:13px}a{color:inherit;text-decoration:none}a:hover,small{color:var(--sun)}nav{gap:24px;font-size:14px}
+.pitch{margin:26px 0 30px;gap:22px}h1{font:600 clamp(40px,4vw,70px)/1.3 "Songti SC",STSong,serif;margin:0}.pitch p{color:var(--muted);font-size:14px;margin:0}small{font:12px ui-monospace,Menlo,monospace;letter-spacing:.12em}
+main{display:grid;grid-template-columns:1.17fr 1fr;gap:4vw;align-items:start}section{min-width:0}video{width:100%;display:block;aspect-ratio:16/9;background:#051a20}.controls{gap:16px;margin:15px 0}.controls input{min-width:20px;flex:1}.controls output,.gain output{font:13px ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+button{background:none;color:inherit;font:inherit;font-size:14px;line-height:1.5;cursor:pointer;border:1px solid #FFFFFF48;padding:8px 16px;transition:.15s ease}button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+#play{background:var(--sun);color:#082830;border-color:transparent;font-weight:600;min-width:78px}
+input{cursor:pointer;accent-color:var(--wave,var(--sun));margin:0}
+.label{gap:15px}.label small{color:var(--wave)}.solo{margin-left:auto;border-color:transparent;padding:6px 12px}.solo[aria-pressed=true]{border-color:var(--wave);color:var(--wave)}.mute{color:var(--wave);border-color:transparent;padding:0 5px 0 0;font-size:19px;font-weight:600}
+.mute:before{content:"";display:inline-block;vertical-align:2px;width:9px;height:9px;border-radius:50%;margin-right:11px;background:currentColor;border:1px solid currentColor}
+.mute[aria-pressed=false]{color:var(--muted)}.mute[aria-pressed=false]:before{background:transparent}
+.track{border-top:1px solid var(--line);padding:11px 0 16px}.wave{cursor:crosshair;position:relative;overflow:hidden;color:var(--wave);margin:9px 0}.wave svg{display:block;height:46px;width:100%;pointer-events:none}.wave i{width:2px;position:absolute;inset:0 auto 0 0;background:white;pointer-events:none}.track.off .wave svg{opacity:.21}.gain{gap:10px;color:var(--muted);font-size:12px}.gain label{flex:1}.gain input{width:30%;min-width:40px}.gain output{font-size:11px;min-width:4ch;text-align:right}
+#reset{padding:8px 20px}.reset{display:flex;gap:15px;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;padding-top:12px;border-top:1px solid var(--line)}
+#where{font-size:15px;min-height:3em;margin-top:12px;color:var(--ink)}.cues{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}.cues button{display:grid;gap:4px;text-align:left;color:var(--muted);border:0;border-top:1px solid var(--line);padding:9px 2px}.cues button.current{color:white;border-color:var(--sun)}.cues small{font-size:11px}footer{border-top:1px solid var(--line);padding:15px 0;color:var(--muted);font-size:13px;margin-top:3em}footer a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:880px){main{grid-template-columns:1fr}.pitch{align-items:start;flex-direction:column;gap:8px;margin:20px 0}nav{gap:13px;font-size:13px}#where{min-height:0}.wave svg{height:37px}}@media(max-width:480px){header>a{font-size:10px}nav{gap:10px;font-size:12px}.pitch p{font-size:13px}h1{font-size:33px}.gain input{width:26%}.controls{gap:9px}.controls output{font-size:11px}.controls button{min-width:60px!important;padding:8px 12px}.reset{gap:10px}.reset button{flex-shrink:0}.cues{gap:5px}.cues button{font-size:12px}.gain{font-size:11px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div>
+<header><a href="index.html">WATER SEVEN</a><nav><a href="index.html#film">放映</a><a href="guide.html#sound">声音课</a><a href="guide.html#files">下载指南</a></nav></header>
+<div class="pitch"><div><small>06:41　 /　 LISTENING ROOM</small><h1>把声音拆开听</h1></div><p>先关掉配乐，听听哪一声让你觉得有人刚刚离开。<br>点击轨名开关声音，点击「独听」只留下一轨。</p></div>
+<main><section>
+<video muted playsinline preload="auto" poster="gallery/poster.jpg" src="media/WaterSeven_Moments.mp4" aria-label="七水之都画面，声音由右侧三条分轨提供"></video>
+<div class="controls"><button id="play">播放</button><input id="seek" aria-label="试听位置" type="range" min="0" max="10" step=".001" value="0"><output for="seek" id="time">00.00 / 10.00</output></div>
+<div class="cues"><button data-at="0"><small>00.00</small>浪与木桩</button><button data-at="4.56"><small>04.56</small>绕过桅杆</button><button data-at="5.34"><small>05.34</small>甲板早餐</button><button data-at="7.86"><small>07.86</small>远望水城</button></div>
+<p id="where" role="status">把音量调到舒适的位置，点击播放。</p>
+</section>
+<section aria-label="三条成片分轨">
+<div class="track" style="--wave:#f8bd73" data-id="0">
+<div class="label"><button class="mute" aria-label="配乐 开关" aria-pressed="true">配乐</button><small>SCORE</small><button class="solo" aria-label="只听配乐" aria-pressed="false">独听</button></div>
+<div class="wave"><svg viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M1 23.4v1.1M4 23.4v1.1M7 23.4v1.1M10 23.1v1.9M13 22.7v2.6M16 22.7v2.7M19 22.8v2.5M22 22.8v2.5M25 22.4v3.2M28 22.0v3.9M31 21.8v4.4M34 21.1v5.8M37 21.3v5.5M40 21.1v5.8M43 19.5v9.1M46 19.5v9.0M49 19.7v8.6M52 19.9v8.3M55 19.8v8.3M58 16.0v15.9M61 15.6v16.8M64 16.6v14.8M67 17.0v14.1M70 17.3v13.3M73 17.8v12.4M76 16.5v15.0M79 15.9v16.3M82 15.1v17.7M85 15.4v17.2M88 15.2v17.5M91 15.8v16.4M94 14.0v19.9M97 15.1v17.8M100 14.1v19.9M103 12.8v22.3M106 14.0v20.1M109 10.6v26.9M112 11.3v25.5M115 9.6v28.9M118 10.7v26.7M121 11.1v25.9M124 11.4v25.2M127 11.3v25.4M130 11.8v24.4M133 12.0v23.9M136 12.0v24.0M139 11.4v25.2M142 11.1v25.8M145 11.8v24.5M148 13.3v21.3M151 13.2v21.6M154 12.9v22.1M157 11.3v25.3M160 11.8v24.4M163 11.9v24.3M166 11.7v24.5M169 11.8v24.5M172 11.9v24.1M175 11.8v24.5M178 11.7v24.7M181 11.8v24.3M184 11.9v24.2M187 11.9v24.2M190 12.2v23.6M193 12.4v23.3M196 11.8v24.4M199 12.7v22.6M202 14.6v18.8M205 12.1v23.8M208 11.6v24.8M211 11.8v24.5M214 11.7v24.6M217 11.3v25.3M220 10.3v27.4M223 9.5v29.0M226 11.9v24.3M229 10.1v27.8M232 9.5v29.0M235 10.9v26.2M238 8.3v31.3M241 11.4v25.2M244 9.9v28.3M247 12.1v23.9M250 12.3v23.4M253 12.6v22.8M256 12.4v23.2M259 12.3v23.4M262 11.4v25.2M265 10.7v26.6M268 12.7v22.7M271 12.4v23.2M274 11.4v25.3M277 12.3v23.4M280 12.3v23.3M283 12.0v24.0M286 13.1v21.9M289 13.3v21.5M292 13.0v22.1M295 13.1v21.7M298 13.4v21.2M301 15.8v16.4M304 13.2v21.6M307 14.8v18.3M310 14.1v19.7M313 15.1v17.8M316 15.4v17.3M319 15.5v17.0M322 15.9v16.3M325 15.4v17.1M328 16.4v15.3M331 13.4v21.2M334 14.0v19.9M337 13.5v20.9M340 14.8v18.3M343 15.8v16.4M346 15.8v16.3M349 15.0v17.9M352 14.4v19.2M355 14.6v18.8M358 15.0v18.0M361 14.2v19.5M364 14.3v19.3M367 13.7v20.6M370 13.4v21.1M373 11.3v25.5M376 13.4v21.1M379 13.7v20.7M382 15.4v17.2M385 15.8v16.4M388 13.9v20.2M391 14.8v18.4M394 15.6v16.8M397 13.3v21.4M400 11.8v24.4M403 11.2v25.6M406 12.9v22.2M409 12.8v22.3M412 12.0v23.9M415 13.1v21.7M418 12.8v22.4M421 13.2v21.6M424 12.4v23.2M427 10.9v26.3M430 10.0v28.1M433 9.8v28.4M436 11.5v24.9M439 12.9v22.3M442 11.5v25.0M445 8.8v30.3M448 9.8v28.5M451 7.3v33.4M454 8.7v30.7M457 10.1v27.8M460 10.4v27.2M463 10.6v26.8M466 11.0v26.0M469 8.9v30.3M472 11.1v25.8M475 10.9v26.3M478 8.5v31.0M481 7.5v33.0M484 6.6v34.8M487 8.2v31.5M490 7.2v33.6M493 2.0v44.0M496 3.4v41.1M499 5.1v37.8M502 4.2v39.6M505 4.8v38.4M508 5.9v36.2M511 8.2v31.7M514 9.1v29.9M517 7.0v34.0M520 5.7v36.6M523 8.3v31.5M526 9.9v28.2M529 10.8v26.4M532 10.4v27.1M535 10.3v27.4M538 10.3v27.4M541 10.2v27.6M544 11.3v25.3M547 11.3v25.4M550 11.3v25.4M553 12.2v23.5M556 11.3v25.4M559 13.0v22.0M562 13.4v21.3M565 13.1v21.8M568 16.0v16.1M571 16.1v15.8M574 17.4v13.2M577 19.2v9.6M580 20.3v7.4M583 21.3v5.5M586 22.1v3.7M589 23.0v2.0M592 23.2v1.5M595 23.4v1.1M598 23.4v1.1"/></svg><i></i></div>
+<div class="gain"><label for="v0">竖琴、长笛、弦乐与圆号</label><input id="v0" type="range" min="0" max="100" value="100" aria-label="配乐 音量"><output for="v0">100%</output></div>
+<audio preload="auto" src="media/listen/Music.flac"></audio></div>
+<div class="track" style="--wave:#81d6ca" data-id="1">
+<div class="label"><button class="mute" aria-label="环境 开关" aria-pressed="true">环境</button><small>HARBOUR</small><button class="solo" aria-label="只听环境" aria-pressed="false">独听</button></div>
+<div class="wave"><svg viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M1 17.7v12.5M4 10.2v27.7M7 10.5v27.0M10 12.4v23.3M13 11.3v25.3M16 12.0v24.1M19 11.3v25.3M22 9.8v28.3M25 8.7v30.6M28 6.9v34.2M31 5.6v36.8M34 6.4v35.1M37 6.8v34.4M40 6.4v35.2M43 4.4v39.2M46 5.8v36.5M49 4.0v40.0M52 4.6v38.9M55 4.1v39.8M58 2.0v44.0M61 5.1v37.7M64 3.7v40.6M67 7.1v33.7M70 8.6v30.8M73 8.2v31.5M76 8.8v30.3M79 9.0v30.0M82 8.2v31.6M85 6.1v35.8M88 6.2v35.6M91 7.3v33.3M94 8.7v30.6M97 10.8v26.5M100 10.4v27.1M103 11.5v25.1M106 13.7v20.7M109 11.9v24.2M112 12.4v23.1M115 10.5v27.0M118 11.5v25.1M121 8.7v30.6M124 8.9v30.2M127 8.7v30.6M130 9.6v28.8M133 9.7v28.6M136 10.6v26.7M139 12.4v23.2M142 13.2v21.6M145 14.3v19.4M148 13.6v20.9M151 14.5v19.0M154 13.8v20.4M157 14.9v18.3M160 15.0v18.0M163 13.3v21.4M166 11.4v25.2M169 7.4v33.2M172 9.1v29.7M175 10.8v26.4M178 9.9v28.1M181 10.4v27.1M184 12.9v22.2M187 12.4v23.3M190 10.8v26.4M193 8.9v30.3M196 7.5v33.0M199 12.9v22.3M202 12.4v23.3M205 13.1v21.9M208 13.3v21.5M211 13.2v21.5M214 13.7v20.6M217 12.7v22.6M220 13.0v22.0M223 14.9v18.2M226 13.2v21.6M229 14.6v18.7M232 14.7v18.6M235 14.3v19.4M238 15.2v17.7M241 15.0v18.1M244 10.5v27.0M247 9.7v28.7M250 9.0v30.1M253 10.4v27.1M256 10.7v26.6M259 9.0v30.1M262 11.1v25.9M265 11.6v24.8M268 10.9v26.2M271 11.9v24.2M274 12.8v22.5M277 14.2v19.5M280 13.7v20.6M283 14.6v18.9M286 14.5v19.0M289 13.2v21.6M292 15.0v17.9M295 14.9v18.2M298 14.3v19.3M301 13.2v21.6M304 14.6v18.9M307 13.5v21.1M310 12.3v23.4M313 13.9v20.2M316 13.7v20.6M319 11.4v25.2M322 10.5v27.0M325 10.6v26.8M328 8.0v32.1M331 7.0v33.9M334 8.8v30.3M337 9.2v29.5M340 9.3v29.4M343 8.7v30.5M346 8.9v30.2M349 6.3v35.4M352 10.7v26.6M355 9.2v29.7M358 10.4v27.3M361 12.3v23.4M364 10.2v27.6M367 12.0v23.9M370 11.6v24.9M373 11.7v24.5M376 12.1v23.8M379 12.9v22.2M382 11.3v25.3M385 12.2v23.6M388 10.8v26.3M391 12.0v23.9M394 10.0v28.1M397 10.6v26.9M400 11.0v26.1M403 11.0v26.0M406 11.3v25.3M409 11.9v24.3M412 13.1v21.8M415 14.0v20.1M418 11.8v24.4M421 8.8v30.5M424 9.5v29.0M427 10.0v28.0M430 8.9v30.2M433 9.6v28.7M436 12.2v23.6M439 14.4v19.2M442 15.0v18.1M445 14.8v18.3M448 14.1v19.8M451 14.9v18.1M454 14.5v19.1M457 14.7v18.7M460 13.7v20.6M463 14.6v18.9M466 14.7v18.6M469 14.8v18.5M472 13.5v21.0M475 14.3v19.4M478 13.6v20.8M481 13.7v20.7M484 13.4v21.2M487 12.7v22.7M490 13.2v21.7M493 14.0v20.0M496 13.5v21.1M499 12.6v22.7M502 13.8v20.4M505 11.0v25.9M508 13.8v20.3M511 13.8v20.4M514 12.6v22.7M517 12.2v23.6M520 12.9v22.2M523 12.8v22.4M526 13.2v21.6M529 15.0v17.9M532 13.5v20.9M535 12.8v22.4M538 14.1v19.8M541 13.3v21.5M544 12.1v23.8M547 14.0v19.9M550 13.8v20.4M553 12.9v22.3M556 13.8v20.4M559 13.2v21.5M562 12.7v22.7M565 13.2v21.7M568 12.4v23.2M571 11.7v24.7M574 12.3v23.4M577 12.7v22.6M580 12.2v23.5M583 12.4v23.2M586 14.1v19.8M589 17.2v13.7M592 18.9v10.2M595 20.2v7.6M598 22.2v3.6"/></svg><i></i></div>
+<div class="gain"><label for="v1">水浪、海风、海鸥与瀑布</label><input id="v1" type="range" min="0" max="100" value="100" aria-label="环境 音量"><output for="v1">100%</output></div>
+<audio preload="auto" src="media/listen/Ambience.flac"></audio></div>
+<div class="track" style="--wave:#efa893" data-id="2">
+<div class="label"><button class="mute" aria-label="拟音 开关" aria-pressed="true">拟音</button><small>FOLEY</small><button class="solo" aria-label="只听拟音" aria-pressed="false">独听</button></div>
+<div class="wave"><svg viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M1 23.4v1.1M4 23.4v1.1M7 23.4v1.1M10 23.4v1.1M13 23.4v1.1M16 20.0v7.9M19 18.3v11.4M22 18.6v10.9M25 19.8v8.4M28 20.8v6.4M31 21.3v5.5M34 19.4v9.2M37 22.4v3.2M40 12.5v23.1M43 16.5v15.0M46 14.6v18.9M49 18.1v11.7M52 20.1v7.9M55 21.5v5.0M58 22.4v3.2M61 22.9v2.3M64 23.1v1.7M67 23.3v1.3M70 23.4v1.1M73 23.4v1.1M76 20.2v7.7M79 20.8v6.4M82 20.3v7.4M85 18.8v10.3M88 19.3v9.3M91 22.6v2.8M94 20.0v7.9M97 20.6v6.7M100 23.4v1.2M103 23.4v1.1M106 23.4v1.1M109 23.4v1.1M112 23.4v1.1M115 4.4v39.2M118 11.7v24.6M121 10.5v26.9M124 14.8v18.5M127 19.2v9.7M130 20.9v6.2M133 21.9v4.2M136 22.6v2.8M139 20.1v7.7M142 17.5v13.1M145 19.9v8.2M148 18.7v10.7M151 23.0v2.0M154 23.4v1.1M157 18.6v10.8M160 22.6v2.8M163 21.2v5.6M166 17.3v13.4M169 17.6v12.7M172 18.1v11.9M175 17.4v13.3M178 8.3v31.5M181 14.1v19.8M184 15.7v16.6M187 17.0v14.0M190 17.3v13.3M193 18.7v10.7M196 10.0v27.9M199 15.8v16.3M202 17.3v13.4M205 15.6v16.9M208 18.0v12.0M211 21.6v4.8M214 22.3v3.4M217 22.8v2.4M220 22.3v3.3M223 19.3v9.4M226 19.5v9.0M229 19.0v10.1M232 14.1v19.8M235 16.4v15.2M238 19.3v9.3M241 20.0v7.9M244 20.8v6.3M247 22.1v3.8M250 23.3v1.4M253 23.4v1.1M256 23.2v1.6M259 15.1v17.8M262 15.0v17.9M265 16.0v16.1M268 16.3v15.4M271 5.9v36.3M274 10.7v26.6M277 13.4v21.2M280 16.6v14.8M283 13.7v20.7M286 18.6v10.8M289 13.6v20.9M292 7.7v32.5M295 3.9v40.2M298 4.9v38.2M301 2.0v44.0M304 6.7v34.5M307 13.7v20.6M310 15.1v17.9M313 15.7v16.7M316 17.4v13.2M319 22.1v3.9M322 22.9v2.2M325 23.3v1.4M328 23.4v1.1M331 23.4v1.1M334 15.3v17.4M337 11.6v24.7M340 15.0v18.0M343 18.0v12.0M346 20.5v7.1M349 18.0v11.9M352 17.5v12.9M355 18.9v10.1M358 21.3v5.4M361 22.4v3.1M364 23.1v1.9M367 23.4v1.1M370 23.4v1.1M373 23.4v1.1M376 18.4v11.2M379 17.0v14.1M382 13.8v20.5M385 9.8v28.5M388 13.8v20.5M391 17.9v12.2M394 6.6v34.8M397 15.7v16.5M400 16.1v15.7M403 16.0v16.0M406 12.6v22.8M409 10.2v27.5M412 8.0v32.0M415 8.6v30.8M418 5.0v37.9M421 6.3v35.4M424 9.3v29.3M427 12.4v23.1M430 14.3v19.5M433 7.0v34.1M436 9.9v28.1M439 13.8v20.5M442 10.1v27.7M445 13.0v21.9M448 15.1v17.7M451 18.8v10.3M454 18.8v10.4M457 18.0v12.0M460 18.1v11.8M463 12.8v22.4M466 13.5v21.0M469 16.5v14.9M472 16.3v15.4M475 18.2v11.6M478 20.8v6.4M481 22.9v2.1M484 23.3v1.4M487 23.4v1.1M490 23.4v1.1M493 23.4v1.1M496 23.4v1.1M499 23.4v1.1M502 23.4v1.1M505 23.4v1.1M508 23.4v1.1M511 16.1v15.9M514 18.5v10.9M517 22.3v3.4M520 23.1v1.8M523 23.4v1.2M526 23.4v1.1M529 23.4v1.1M532 23.4v1.1M535 23.4v1.1M538 23.4v1.1M541 23.4v1.1M544 23.4v1.1M547 23.4v1.1M550 23.4v1.1M553 23.4v1.1M556 23.4v1.1M559 23.4v1.1M562 23.4v1.1M565 23.4v1.1M568 23.4v1.1M571 23.4v1.1M574 23.4v1.1M577 23.4v1.1M580 23.4v1.1M583 23.4v1.1M586 23.4v1.1M589 23.4v1.1M592 23.4v1.1M595 23.4v1.1M598 23.4v1.1"/></svg><i></i></div>
+<div class="gain"><label for="v2">滑轮、帆布与餐桌上的轻响</label><input id="v2" type="range" min="0" max="100" value="100" aria-label="拟音 音量"><output for="v2">100%</output></div>
+<audio preload="auto" src="media/listen/Details.flac"></audio></div>
+<div class="reset"><button id="reset">还原混音</button><span>波形按各轨峰值绘制，仅供定位。</span></div>
+</section>
+</main>
+<footer>本页使用三条 16 位 FLAC 试听副本和同一条 1080p 影片。浏览器独立播放各轨，适合辨听，精确对齐请用工程中的 WAV。若设备不支持多路播放，可<a href="index.html#film">返回完整成片</a>。　<a href="guide.html#sound">查看声音提示单与混音步骤 ↗</a></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s), list=s=>Array.from(document.querySelectorAll(s));
+const v=$('video'), seek=$('#seek'), play=$('#play'), rows=list('.track'), audio=list('audio'), cues=list('[data-at]');
+const media=[v,...audio], on=[true,true,true], gains=[1,1,1];
+let solo=-1, active=false, run=0, animation=0, failed=false, lastSync=0;
+const notes=['0.27 秒起，气泡先从右侧破裂，随后是木块和金属的两种余响。','4.77 秒，近处一阵风切从右侧移到左侧。','5.59 秒先听见桌面，随后几声瓷器轻响。随着视线抬起，帆布重新进入。','8.21 秒左右回到主和弦，最后一点声音留给港湾。'];
+function levels(){
+ rows.forEach((r,i)=>{
+   const enabled=solo<0?on[i]:solo===i;
+   r.querySelector('.mute').setAttribute('aria-pressed',String(enabled));
+   r.querySelector('.solo').setAttribute('aria-pressed',String(solo===i));
+   r.classList.toggle('off',!enabled||!gains[i]);audio[i].muted=!enabled||!gains[i];audio[i].volume=gains[i];
+   r.querySelector('output').textContent=Math.round(gains[i]*100)+'%';
+ });
+}
+function draw(t){
+ t=Math.min(10,Math.max(0,t));
+ $('#time').value=t.toFixed(2).padStart(5,'0')+' / 10.00';seek.value=t;
+ list('.wave i').forEach(w=>w.style.left=(t*10)+'%');
+ const index=cues.reduce((i,b,k)=>t>=Number(b.dataset.at)?k:i,0);
+ cues.forEach((b,i)=>b.classList.toggle('current',i===index));
+ if(!failed&&$('#where').textContent!==notes[index])$('#where').textContent=notes[index];
+}
+function stop(){active=false;run++;cancelAnimationFrame(animation);media.forEach(x=>x.pause());play.textContent=v.ended?'重播':'播放'}
+function fail(){stop();failed=true;$('#where').textContent='浏览器未能同时播放三条分轨。请检查本地文件是否齐全，或用放映页收听完整成片。'}
+function jump(t){
+ if(t>=10)stop();
+ media.forEach(x=>{x.currentTime=t});draw(t);
+}
+function tick(now){
+ if(!active)return;
+ if(v.ended){finish();return}
+ if(now-lastSync>300){
+  lastSync=now;
+  audio.forEach(a=>{if(!v.seeking&&!a.seeking&&a.readyState>=2&&Math.abs(a.currentTime-v.currentTime)>.080)a.currentTime=v.currentTime});
+ }
+ draw(v.currentTime);animation=requestAnimationFrame(tick);
+}
+function start(){
+ failed=false;
+ if(v.ended||v.currentTime>=9.999)jump(0);
+ const id=++run;active=true;play.textContent='暂停';levels();
+ audio.forEach(a=>{a.currentTime=v.currentTime});
+ Promise.all(media.map(x=>x.play())).then(()=>{if(run===id)tick(performance.now())}).catch(()=>{if(run===id)fail()});
+}
+play.onclick=()=>active?stop():start();
+seek.oninput=()=>jump(Number(seek.value));cues.forEach(b=>b.onclick=()=>{jump(Number(b.dataset.at));if(!active)start()});
+rows.forEach((r,i)=>{
+ r.querySelector('.mute').onclick=()=>{if(solo>=0){on.forEach((_,k)=>on[k]=k===solo);solo=-1}on[i]=!on[i];levels()};
+ r.querySelector('.solo').onclick=()=>{solo=solo===i?-1:i;levels()};
+ r.querySelector('input').oninput=e=>{gains[i]=Number(e.target.value)/100;levels()};
+ r.querySelector('.wave').onclick=e=>{const rect=e.currentTarget.getBoundingClientRect();jump(Math.max(0,Math.min(10,10*(e.clientX-rect.left)/rect.width)))};
+});
+$('#reset').onclick=()=>{solo=-1;on.fill(true);gains.fill(1);list('.gain input').forEach(x=>x.value=100);levels()};
+function finish(){
+ if(!active)return;
+ active=false;const id=++run;cancelAnimationFrame(animation);draw(10);play.textContent='重播';
+ // Let any fraction of a trailing audio frame ring out before pausing.
+ setTimeout(()=>{if(run===id)audio.forEach(a=>a.pause())},130);
+}
+v.onended=finish;
+media.forEach(x=>{x.onerror=fail});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+levels();
+</script></body></html>

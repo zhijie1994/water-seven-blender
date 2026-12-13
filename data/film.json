@@ -1,0 +1,63 @@
+{
+ "file": "media/WaterSeven_Moments.mp4",
+ "width": 1920,
+ "height": 1080,
+ "video": "h264",
+ "fps": 24,
+ "duration_seconds": 10,
+ "decoded_images": 240,
+ "colour_space": 1,
+ "format": "yuv420p",
+ "profile": "High",
+ "codec_tag": "avc1",
+ "audio": "aac",
+ "channels": 2,
+ "hz": 48000,
+ "soundtrack": "Film_48k.wav",
+ "audio_first_sample_seconds": 0,
+ "source_match_lr": [
+  0.999153,
+  0.999261
+ ],
+ "largest_sample": 0.8031,
+ "video_copy_verified": true,
+ "bytes": 7554551,
+ "sha256": "4e9813d6825bdfb85acf5d76303a5738bc33b6be698c0f33b9b329cb2aaee876",
+ "playback": {
+  "width": 1920,
+  "height": 1080,
+  "seconds": 10,
+  "end": true,
+  "error": null,
+  "decoded": 240,
+  "dropped": 0
+ },
+ "mix": {
+  "per_second_matching": [
+   0.998898,
+   0.999039,
+   0.999345,
+   0.999562,
+   0.999448,
+   0.998377,
+   0.998728,
+   0.999376,
+   0.99948,
+   0.998897
+  ],
+  "loudness": {
+   "input_i": -15.3,
+   "input_tp": -1.9,
+   "input_lra": 2.3,
+   "input_thresh": -25.3
+  },
+  "mono_rms_dbfs": -19.1,
+  "first_1ms_max": 0.000323,
+  "last_1ms_max": 8.2e-05,
+  "lag_samples_lr": [
+   0,
+   0
+  ],
+  "peak": 0.8031036257743835
+ }
+}

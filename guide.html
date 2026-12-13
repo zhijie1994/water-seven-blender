@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七水之都 · 一镜到底制作手册</title>
+<style>
+:root{--ink:#12343b;--muted:#5f7071;--accent:#954017;--rule:#17363f2d;--paper:#f7f5ed;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.93 "PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}a:hover{color:#326577}button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ce6d33;outline-offset:4px}
+header{height:66px;background:#0d333b;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;gap:15px}
+header a,header a:hover{color:inherit;text-decoration:none}header a:hover{color:#f0bd89}.logo{font:600 14px/1.2 var(--mono);letter-spacing:.1em}.logo span{color:#f5bb84}
+.links{display:flex;gap:22px;align-items:center;font-size:14px}.links button{display:none}
+main{display:grid;grid-template-columns:225px minmax(0,1fr);max-width:1430px;padding:0 5vw;margin:auto;gap:clamp(28px,5vw,105px)}
+aside{position:sticky;top:0;max-height:100vh;overflow-y:auto;border-right:1px solid var(--rule);padding:24px 23px 45px 0;scrollbar-width:thin;height:max-content}
+.part{font-size:12px;color:var(--muted);letter-spacing:.16em;margin:1.5em 0 .6em 12px}.part:first-child{margin-top:.45em}
+nav a{display:block;text-decoration:none;color:var(--ink);border-left:2px solid transparent;padding:6px 12px;font-size:14px;line-height:1.5}
+nav a[aria-current=page]{border-left-color:var(--accent);color:var(--accent);font-weight:650;background:#a4421710}
+section{max-width:930px;min-width:0}article{padding:32px 0 85px;overflow-wrap:anywhere}.source,.ends{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.source{border-bottom:1px solid var(--rule);color:var(--muted);padding-bottom:16px;margin-bottom:30px}.source small{font:12px var(--mono);letter-spacing:.1em}
+.ends{padding-top:25px;border-top:1px solid var(--rule);margin-top:55px}.ends a{text-decoration:none;font-size:15px}.ends a:last-child{text-align:right}
+h1,h2{font-family:"Songti SC",STSong,serif;line-height:1.3;font-weight:650;letter-spacing:.01em}h1{font-size:clamp(34px,3.6vw,56px);margin:0 0 24px}h2{font-size:clamp(26px,2.35vw,35px);margin:1.85em 0 .5em}
+h3{font-size:20px;margin:1.8em 0 .4em}p{margin:.85em 0}ul,ol{padding-left:1.45em}li::marker{color:var(--accent)}li{padding:0 0 .4em .2em}
+article img{max-width:100%;height:auto;display:block;margin:12px 0;cursor:zoom-in}article a img{cursor:pointer}
+blockquote{border-left:3px solid #ce784d;background:#efe9da;margin:1.35em 0;padding:.55em 1.4em;color:#374f52;font-size:15px}
+code{background:#2139420b;padding:2px 4px;font: .88em/1.7 var(--mono);word-break:break-word}pre{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;color:#f8f4e7;line-height:1.8;padding:42px 22px 20px;background:#0b3038;position:relative;margin:20px 0}
+pre code{background:none;white-space:inherit;word-break:normal;padding:0;font-size:14px}
+.copy{position:absolute;top:8px;right:12px;color:#ffcc99;font-size:13px;padding:0 7px;border-bottom:1px solid #ffcc9950}
+.table{overflow-x:auto;max-width:100%;margin:1.2em 0 1.8em}table{width:100%;border-collapse:collapse;line-height:1.7;font-size:14px}td,th{padding:12px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{font-weight:600;background:#e9e9df}.sheet table{min-width:540px}.photos table{table-layout:fixed}.photos td,.photos th{padding:6px 10px}.photos img{margin:5px auto;width:100%;max-width:100%}
+dialog{padding:0;max-width:96vw;max-height:94vh;border:0;background:#0c2e34;color:white}dialog::backdrop{background:#051d24d9}dialog img{width:auto;max-width:94vw;max-height:82vh;display:block}dialog button{width:100%;padding:5px 15px;text-align:left;font-size:14px}.top{display:none}
+@media(max-width:940px){main{grid-template-columns:185px minmax(0,1fr);padding:0 3vw;gap:24px}aside{padding-right:10px}nav a{font-size:13px}}
+@media(max-width:760px){header{height:58px;padding:0 5vw}.logo{font-size:12px}.links{gap:16px;font-size:13px}.links button{display:block;padding:5px 0;color:#ffd4ac}main{display:block;padding:0 5vw}aside{display:none;position:static;max-height:none;border:none;border-bottom:1px solid var(--rule);padding-right:0}aside.shown{display:block;width:100%}nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}nav .part{grid-column:1/-1}nav a{padding:6px}article{padding-top:24px;font-size:15px}.source{margin-bottom:22px}.source small{font-size:10px}.source a{font-size:12px}.photos td,.photos th{font-size:13px;padding:6px 5px}pre{padding:40px 14px 14px}pre code{font-size:13px}h1{font-size:33px}.ends a{font-size:13px}.top{display:block;position:fixed;right:14px;bottom:18px;background:#0c323b;color:white;font-size:13px;box-shadow:0 2px 8px #0001;padding:8px 14px;border-radius:40px}body:not(.deep) .top{display:none}}
+@media(max-width:380px){.logo{font-size:10px}.links{gap:12px}.source small{font-size:9px}h1{font-size:29px}}
+@media print{header,aside,.copy,.ends,.source a,.top{display:none!important}main{display:block;padding:0}article{font-size:11pt}.sheet table{min-width:0}article pre{background:transparent;border:1px solid #777;color:#111;padding:10px}h2,h3{break-after:avoid}tr,pre,blockquote{break-inside:avoid}}
+</style></head><body>
+<header id="top"><a class="logo" href="index.html">WATER SEVEN　<span>06:41</span></a><div class="links"><a href="index.html#film">放映</a><a href="listen.html">试听</a><button type="button" aria-controls="chapters" aria-expanded="false">目录</button></div></header>
+<main><aside id="chapters"><nav aria-label="读本目录"><div class="part">项目课堂</div><a href="#intro">开始阅读</a><a href="#original">00　原始任务书</a><a href="#reading">01　九节原文拆解</a><a href="#prompts">02　分步提示词</a><a href="#process">03　七轮实拍复盘</a><a href="#camera">04　摄影与机位</a><a href="#handoff">05　跨机补渲</a><a href="#sound">06　乐谱与拟音</a><a href="#practice">07　安装与练习</a><a href="#files">08　下载与复现</a><a href="#notes">09　参考与取舍</a><div class="part">可复用工具</div><a href="#skill">Skill 使用说明</a><a href="#brief">空白任务书</a><a href="#task">换机交接单</a><a href="#accept">交付验收表</a><a href="#lesson">一秒练习</a><a href="#design">镜头设计手册</a><a href="#transfer">续渲命令手册</a><a href="#export">声音与出片手册</a><div class="part">附录</div><a href="#rights">转载与许可</a><a href="#credits">素材与权利</a><a href="#contribute">一起改进</a><a href="#english">In English</a><a href="#skill-license">Skill 许可</a></nav></aside><section><article id="intro" data-name="开始阅读"><div class="source"><small>WATER SEVEN　/　06:41</small><a href="README.md" download>下载原文 ↓</a></div><h1>七水之都 · 06:41</h1>
+<p><strong>一条十秒的 Blender 长镜头，和一套你可以带走的制作方法。</strong>　<a href="#english">English</a></p>
+<p><a href="media/WaterSeven_Moments.mp4"><img loading="lazy" decoding="async" src="gallery/poster.jpg" alt="七水之都清晨，万里阳光号停泊在阶梯水城前。点击打开十秒小版成片" /></a></p>
+<p><a href="media/WaterSeven_Moments.mp4">看 10 秒成片 · 7.55 MB</a>　·　<a href="#skill">拿走 Skill</a>　·　<a href="#original">读最初的任务书</a>　·　<a href="#files">下载 Blender 工程</a></p>
+<p>清晨六点四十一分，码头上没有人。镜头贴着水面靠近一艘船，绕过索具，在甲板上看见一桌没收拾完的早餐。等船帆移开，整座水城才出现。</p>
+<p>这里把当时写给 Codex 的九节任务书、七轮 Blender 工程、跨机补渲记录和配乐分轨整理成一堂可以自己动手的课。你可以照着搭一段原创镜头，也可以只学怎么把一批中断的序列帧救回来。</p>
+<p><strong>免费学习，允许署名免费转载与非商业改编，禁止售卖和商用。</strong> 如果它帮你少返工了一次，欢迎在 GitHub 右上角点一颗 <strong>⭐ Star</strong>。下载不设门槛。适用范围见<a href="#rights">许可</a>与<a href="#credits">第三方权利说明</a>。</p>
+<h2>从最合适的一步开始</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>你手上有什么</th>
+<th>先打开</th>
+<th>你会得到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一个镜头想法</td>
+<td><a href="#reading">原文拆解</a> → <a href="#prompts">九段提示词</a></td>
+<td>一份能换题材的拍摄任务书</td>
+</tr>
+<tr>
+<td>一台装好 Blender 的电脑</td>
+<td><a href="#lesson">一秒练习</a></td>
+<td>用随附立方体跑通 24 帧、续渲和导出</td>
+</tr>
+<tr>
+<td>一批不完整的帧</td>
+<td><a href="#handoff">跨机接力</a></td>
+<td>按实际帧号补渲，避免漏帧与覆盖</td>
+</tr>
+<tr>
+<td>一条已经锁画的短片</td>
+<td><a href="#sound">配乐与拟音</a></td>
+<td>三条能独立听、能重新合起来的声音</td>
+</tr>
+<tr>
+<td>想直接拆模型</td>
+<td><a href="#files">文件地图</a></td>
+<td>在 Releases 单独下载主工程或阶段工程</td>
+</tr>
+</tbody>
+</table></div>
+<h3>先看一个真实的修改</h3>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>早期末帧</th>
+<th>第七轮末帧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/hull_0240.png" alt="早期从艉侧拍，主帆只剩薄边" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/steady_0240.png" alt="改从艏侧后撤，主帆与喷泉同时出现" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>两张都在第 240 帧。最影响观感的一次修改，是把镜头撤出的方向移到船艏这一侧。主帆终于能和喷泉一起被认出来。后来才有船队、商街和雾层的补充。<a href="#process">看完整的七轮修改 →</a></p>
+<h3>试着换一个完全不同的题材</h3>
+<p>拿走 <code>skills/blender-one-take</code> 整个文件夹，按<a href="#practice">安装与实操</a>放进自己的项目，或从 Releases 只下载 <code>01-blender-one-take.zip</code>。然后交给支持本地技能的助手。</p>
+<pre><code class="language-text">用 $blender-one-take 设计一条 8 秒的原创山谷气象站镜头。
+雨停了，从一只刚被擦过的雨量杯靠近风速计。镜头越过廊桥，第一次看见整条山脊。
+先给我 5 张验证帧的拍摄计划，写明每一帧要排除的错误。暂不正式渲染。
+</code></pre>
+<p>没有安装助手也可以使用<a href="#brief">空白任务书</a>、<a href="#task">跨机交接单</a>和<a href="#accept">交付验收表</a>。</p>
+<h2>三个离线页面</h2>
+<p>在仓库主页选择 <strong>Code → Download ZIP</strong>，完整解压，双击 <code>index.html</code>。不需要启动服务器。GitHub 上直接点击 HTML 文件会显示源代码。</p>
+<ul>
+<li><strong><a href="index.html">放映室</a></strong>　按四个时间点看成片，拖动 240 个机位点，切换六组修改前后图。</li>
+<li><strong><a href="#intro">图文读本</a></strong>　原始任务书与九篇教学文本分开阅读。示例指令可直接复制。</li>
+<li><strong><a href="listen.html">分轨试听台</a></strong>　音乐、环境、拟音可以独听。跳到 5.34 秒，听那张餐桌如何进入画面。</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="gallery/districts.jpg" alt="米制城市场景的轴测图，浅蓝色标示水道，橙色标示主船，细金线代表连续机位" /></p>
+<h2>读完整套教程</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>写需求</th>
+<th>搭世界</th>
+<th>收尾与复用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#original">00　九节原始任务书</a></td>
+<td><a href="#process">03　七轮实帧复盘</a></td>
+<td><a href="#sound">06　配乐与拟音</a></td>
+</tr>
+<tr>
+<td><a href="#reading">01　哪些写法值得借鉴</a></td>
+<td><a href="#camera">04　航线和八个机位</a></td>
+<td><a href="#practice">07　安装与动手练习</a></td>
+</tr>
+<tr>
+<td><a href="#prompts">02　分步提示词与换题示例</a></td>
+<td><a href="#handoff">05　停机、交接与回收</a></td>
+<td><a href="#files">08　文件地图与复现</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>延伸阅读　<a href="#notes">09　参考资料、创作取舍和实际边界</a>　·　<a href="tests/test_framekit.py">源码测试</a>　·　<a href="data/film.json">成片核对</a></p>
+<h2>工程和下载</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>Releases 附件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01-blender-one-take.zip</code></td>
+<td>可复用 Skill、模板、脚本、独立练习工程</td>
+</tr>
+<tr>
+<td><code>02-WaterSeven-Project.zip</code></td>
+<td>带五条内嵌声轨的主工程、轴测工程和结构图</td>
+</tr>
+<tr>
+<td><code>03-WaterSeven-Stages.zip</code></td>
+<td>七个阶段、原始渲染工程、122 张试帧、九份制作记录与离线图册</td>
+</tr>
+<tr>
+<td><code>04-WaterSeven-Stills.zip</code></td>
+<td>八个独立相机的 4K PNG 静帧</td>
+</tr>
+<tr>
+<td><code>05-WaterSeven-Audio.zip</code></td>
+<td>母带、分轨、首版对照、录音、音源、乐谱事件与重建程序</td>
+</tr>
+<tr>
+<td><code>SHA256SUMS.txt</code></td>
+<td>上述五个文件的完整性校验值</td>
+</tr>
+</tbody>
+</table></div>
+<p>项目使用 Blender 5.2.1 LTS 和 5.3.1、Cycles、AgX。主镜头 240 帧、24 fps，原生渲染尺寸为 3840 × 2160。此处只分发一条 <strong>1920 × 1080、H.264 + AAC</strong> 的小版影片。4K 影片和完整逐帧序列保留在制作端。场景基于可编辑三维几何，主要为外景创作，水面、帆布和绳索采用程序动画。主工程可以直接修改和重新拍摄。调用 Blender Python API 的场景生成脚本未随本版分发。</p>
+<h2>免费分享与署名</h2>
+<p>转载时请写明 <strong>《七水之都 · 06:41》项目贡献者</strong>、原仓库完整链接、版本和修改说明，保留相应许可与第三方署名。不得转售、加入付费资源包、收费课程、会员下载、商业广告或客户委托。只学习通用方法后独立创作的作品归创作者自行决定。</p>
+<p>这是《ONE PIECE》的非官方同人研究。原作名称、世界观、船型和标识等权利属于相应权利人。项目许可只覆盖贡献者有权许可的部分。外部素材继续遵循各自条款。这里采用<strong>非商业源码公开</strong>方式，具体请读 <a href="#rights">LICENSE</a>。</p>
+<p>欢迎通过 <a href="#contribute">贡献指南</a> 分享你自己的修改前后图。我们最想看到的是，哪一句要求让你的镜头发生了变化。</p>
+<div class="ends"><span></span><a href="#original">00　原始任务书 →</a></div></article>
+<article id="original" data-name="00　原始任务书" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/00-original.md" download>下载原文 ↓</a></div><blockquote>
+<p><strong>原始任务书存档</strong>　以下九节保留最初交给 Codex 的正文，仅省略开头的选题对话。它记录创作目标。实际完成度、改动和公开范围见<a href="#reading">逐段拆解</a>和<a href="#files">公开清单</a>。</p>
+</blockquote>
+<h1>《海贼王》七水之都｜电影级写实三维世界重建</h1>
+<p>使用 Blender，以照片级真实的质量，将动漫版本的《海贼王》中七水之都（Water Seven）重建为一个完整、可信、符合物理规律、可从不同机位自由拍摄的三维世界。</p>
+<p>深入研究《海贼王》原作漫画、动画中的场景设定、建筑风格、城市布局、船舶结构及环境细节，同时参考现实世界中的威尼斯水城、地中海沿岸城市、欧洲大航海时期的港口、造船厂与航海文化，将动漫中的幻想世界转化为具有真实物理质感的电影级场景。</p>
+<p>在保留原作独特美术风格、建筑比例、色彩特征和幻想世界观的基础上，尽可能精确地还原以下内容。</p>
+<h3>一、场景与世界构建</h3>
+<ul>
+<li>七水之都标志性的阶梯式城市结构、中央巨型喷泉与高低错落的建筑群。</li>
+<li>贯穿城市的运河、水道、瀑布、石拱桥、阶梯与滨水街道。</li>
+<li>红色陶瓦屋顶、彩色建筑外墙、木质窗户、石砌墙体、阳台及临水商铺。</li>
+<li>卡雷拉公司的造船厂、大型船坞、木质起重设备及正在建造的船舶。</li>
+<li>停靠在港口的万里阳光号（Thousand Sunny），精细还原狮子船首、船体、甲板、桅杆、船帆、缆绳、草坪及船上设施。</li>
+<li>港口周围的商船、小型木船、运输船、浮动码头与系泊设施。</li>
+<li>远处的海洋、岛屿、云层及具有纵深感的城市天际线。</li>
+</ul>
+<p>所有建筑、船舶及环境设施均需要具有合理的尺度、结构、受力关系与空间逻辑。</p>
+<h3>二、环境细节与生活痕迹</h3>
+<p>场景中不需要出现任何人物，但必须保留强烈的生活痕迹与刚刚有人活动过的证据。</p>
+<p>包括但不限于：</p>
+<ul>
+<li>随意堆放的木箱、酒桶、麻袋、水果与船运货物。</li>
+<li>码头上散落的缆绳、渔网、铁链、木板与造船工具。</li>
+<li>商铺门口摆放的商品、桌椅、遮阳棚与手写招牌。</li>
+<li>阳台上晾晒的衣物、随风摆动的窗帘与旗帜。</li>
+<li>万里阳光号甲板上使用过的餐具、食物与航海用品。</li>
+<li>烟囱中缓慢升起的炊烟、室内透出的微弱灯光。</li>
+<li>潮湿的石板路、积水、青苔、海盐结晶、木材磨损、金属锈迹及水位变化留下的痕迹。</li>
+</ul>
+<p>整个世界应当让人感觉所有居民只是暂时离开了画面，城市仍然在持续运转。</p>
+<h3>三、材质与写实渲染</h3>
+<p>充分追求好莱坞真人奇幻电影级别的视觉真实感。</p>
+<p>重点优化以下细节：</p>
+<ul>
+<li>木材的真实纹理、裂缝、磨损、受潮与老化。</li>
+<li>石材的粗糙度、破损边缘、表面凹凸及年代感。</li>
+<li>陶瓦的排列误差、色差、缺损及自然风化。</li>
+<li>船帆与旗帜的织物纤维、缝合线、褶皱及透光效果。</li>
+<li>金属部件的氧化、锈蚀、划痕与反射。</li>
+<li>海水的透明度、深浅变化、波浪、折射、反射、焦散与泡沫。</li>
+<li>海浪拍打船体和码头产生的局部水花与涟漪。</li>
+<li>自然阳光、全局光照、体积光、空气透视与远景薄雾。</li>
+</ul>
+<p>优先使用高质量 PBR 材质、真实几何细节、物理模拟与基于物理的光照系统，避免过度光滑、塑料感、重复纹理、过度饱和以及明显的游戏画面质感。</p>
+<h3>四、环境动态与物理模拟</h3>
+<p>整个场景必须处于自然、持续变化的动态状态。</p>
+<ul>
+<li>船只随着海浪产生轻微的上下浮动与左右摇摆。</li>
+<li>缆绳随着船体运动产生合理的松紧变化。</li>
+<li>船帆、海盗旗、遮阳布及衣物受到统一风场影响。</li>
+<li>海面产生具有不同尺度和频率的真实波浪。</li>
+<li>城市瀑布持续流动，并产生水雾与飞溅。</li>
+<li>云层缓慢移动，阳光与阴影产生细微变化。</li>
+<li>远处海鸥自然飞过，增强世界的生命感与空间尺度。</li>
+</ul>
+<p>所有动态均应符合真实物理规律，避免机械循环、物体穿插、漂浮及不自然的运动。</p>
+<h3>五、10 秒电影级镜头设计</h3>
+<p>采用一镜到底的连续运镜，模拟专业电影摄影机搭载低空航拍设备的真实拍摄效果。</p>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>镜头设计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–2 秒</td>
+<td>摄影机贴近海面约 1 米缓慢向前推进，掠过具有真实反射与波纹的海水，前景出现木质码头和系泊缆绳。</td>
+</tr>
+<tr>
+<td>2–5 秒</td>
+<td>摄影机沿万里阳光号船体侧面平稳移动，逐渐抬升，展示船体木材、狮子船首、甲板、船帆及随风飘动的海盗旗。</td>
+</tr>
+<tr>
+<td>5–8 秒</td>
+<td>摄影机越过船舷并缓慢转向城市，逐渐展现繁忙港口、造船厂、运河、石桥及层层叠叠的建筑群。</td>
+</tr>
+<tr>
+<td>8–10 秒</td>
+<td>摄影机继续抬升，以万里阳光号作为前景，七水之都及中央巨型喷泉作为视觉中心，形成具有宏大尺度与纵深感的电影构图。</td>
+</tr>
+</tbody>
+</table></div>
+<p>镜头运动需要具有真实的惯性、加速度、运动模糊、景深变化与空间视差，避免机械式匀速移动、突然转向和不符合摄影规律的镜头运动。</p>
+<h3>六、整体美术与摄影风格</h3>
+<ul>
+<li><strong>时间设定</strong>　晴朗天气下的清晨，太阳刚刚升起。</li>
+<li><strong>光照风格</strong>　温暖的低角度阳光，柔和的阴影与轻微海雾。</li>
+<li><strong>色彩风格</strong>　保留原作明亮、自由、充满冒险感的色彩，同时进行真实电影级调色。</li>
+<li><strong>摄影风格</strong>　参考《加勒比海盗》的实景质感与《海贼王》真人剧的世界观塑造。</li>
+<li><strong>情绪表达</strong>　自由、浪漫、宁静、壮阔，充满即将启航的冒险感。</li>
+</ul>
+<h3>七、技术要求</h3>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>制作软件</td>
+<td>Blender</td>
+</tr>
+<tr>
+<td>渲染引擎</td>
+<td>优先使用 Cycles</td>
+</tr>
+<tr>
+<td>输出分辨率</td>
+<td>3840 × 2160，原生 4K</td>
+</tr>
+<tr>
+<td>视频时长</td>
+<td>10 秒</td>
+</tr>
+<tr>
+<td>帧率</td>
+<td>24 FPS，共 240 帧</td>
+</tr>
+<tr>
+<td>画面比例</td>
+<td>16:9</td>
+</tr>
+<tr>
+<td>摄影机</td>
+<td>全画幅等效 24–35mm</td>
+</tr>
+<tr>
+<td>快门角度</td>
+<td>180°</td>
+</tr>
+<tr>
+<td>色彩管理</td>
+<td>AgX，电影级调色</td>
+</tr>
+<tr>
+<td>音效</td>
+<td>海浪、海风、海鸥、木船摩擦、缆绳与远处瀑布声</td>
+</tr>
+<tr>
+<td>输出格式</td>
+<td>MP4 成片及高质量渲染序列帧</td>
+</tr>
+</tbody>
+</table></div>
+<p>整个场景必须建立在真实三维空间之上，支持摄影机自由移动、旋转、俯视、近距离拍摄与重新构图。</p>
+<p>禁止使用仅服务于单一镜头的假透视、二维图片拼接、平面建筑贴图、AI 图片变形动画或预渲染视频来替代核心三维建模。</p>
+<h3>八、多 Agent 协作与自主迭代</h3>
+<p>请充分利用持续模式与多个子 Agent，并行完成研究、制作、渲染、审查与优化工作。</p>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>工作职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 01</td>
+<td>原作研究、场景考据与世界观一致性</td>
+</tr>
+<tr>
+<td>Agent 02</td>
+<td>城市规划、建筑结构与环境建模</td>
+</tr>
+<tr>
+<td>Agent 03</td>
+<td>万里阳光号及其他船舶精细建模</td>
+</tr>
+<tr>
+<td>Agent 04</td>
+<td>PBR 材质、纹理、磨损与环境细节</td>
+</tr>
+<tr>
+<td>Agent 05</td>
+<td>海洋、水体、布料与环境物理模拟</td>
+</tr>
+<tr>
+<td>Agent 06</td>
+<td>自然光照、大气效果与电影调色</td>
+</tr>
+<tr>
+<td>Agent 07</td>
+<td>摄影机运镜、构图与镜头语言</td>
+</tr>
+<tr>
+<td>主 Agent</td>
+<td>整体艺术指导、质量审查、资源调度与最终交付</td>
+</tr>
+</tbody>
+</table></div>
+<p>建立持续迭代机制，每轮完成后必须实际渲染关键帧，由不同 Agent 分别从原作还原度、建筑合理性、材质真实性、光照、水体、环境动态、镜头语言及整体真实感等角度进行独立审查。</p>
+<p>主动找出所有暴露 CG 感的破绽，对比原作参考、现实摄影与当前渲染结果，提出针对性的修改方案并实际执行。</p>
+<p>先通过低分辨率预览验证构图、运动与场景质量，通过审查后再进行最终 4K 渲染。持续保存工程版本与渲染进度，避免因任务中断导致重复工作。</p>
+<h3>九、最终交付</h3>
+<ol>
+<li>完整、可编辑、包含全部资源的 Blender 工程文件。</li>
+<li>10 秒原生 4K 电影级漫游视频。</li>
+<li>高清渲染序列帧。</li>
+<li>至少 5 张不同机位的 4K 静态渲染图。</li>
+<li>城市整体俯视图及三维场景结构展示。</li>
+<li>每轮迭代的关键问题、修改内容及渲染前后对比记录。</li>
+<li>使用的模型、材质、插件及外部资源清单。</li>
+</ol>
+<p><strong>最终目标：让观众产生一种强烈的错觉，仿佛《海贼王》的世界真实存在，而一支现代电影摄制组穿越到了伟大航路，带着专业摄影设备，在一个阳光明媚的清晨，真实记录下了停泊在七水之都的万里阳光号。</strong></p>
+<div class="ends"><a href="#intro">← 开始阅读</a><a href="#reading">01　九节原文拆解 →</a></div></article>
+<article id="reading" data-name="01　九节原文拆解" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/01-reading.md" download>下载原文 ↓</a></div><h1>01　拆一份能指挥十秒镜头的任务书</h1>
+<p><a href="#original">回看原文</a> · <a href="#brief">直接拿走空白模板</a> · <a href="#prompts">下一课，分步提示词</a></p>
+<p><strong>先做一个小实验。</strong> 遮住下面右边那张图，只看左边。你能猜到刚才这里发生过什么吗？</p>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>第六轮，F143</th>
+<th>第七轮，F143</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/dawn_0143.png" alt="第六轮甲板，桌面靠近画沿" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/steady_0143.png" alt="修订俯角后，甲板早餐进入视线" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>最初的任务书中有两句话特别管用。一句说画面里不要出现人物，另一句要求有“刚刚有人活动过的证据”。两句合起来就能做取舍。门窗再多也解释不了人去了哪里。一张没收拾完的早餐桌，加上餐具的轻响，就把人离开的时间拉近到几十秒前。</p>
+<p>这也给摄影提出了很具体的问题。如果桌面落在画框外，建模再精细也传达不了这层意思。调整俯角并复拍同一帧，才知道这句话有没有落到画面里。</p>
+<h2>写九节之前，先解释为什么选这里</h2>
+<p>原始对话的开场给出了选题理由。</p>
+<blockquote>
+<p>我建议选择《海贼王》中的**七水之都（Water Seven）**作为场景主体，搭配万里阳光号。这里有丰富的建筑层次、水系、船坞和港口，非常适合测试 Blender 的大规模建模、写实渲染和电影运镜能力。</p>
+</blockquote>
+<p>这句话同时回答了拍什么、为什么值得拍、打算验证哪几项能力。换题时可以照这个顺序起笔。</p>
+<blockquote>
+<p>我选一座雨后的山谷气象站，搭配旋转中的风速仪。湿玻璃、窄廊桥和忽然打开的山脊视野，正好用来测试折射、近距离避障和远近对焦。</p>
+</blockquote>
+<h2>读懂原来的九节</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>原文位置</th>
+<th>最值得保留的写法</th>
+<th>换成自己的题材时怎么写</th>
+<th>可以交什么证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一　场景</td>
+<td>先给一个能认路的地标，再写它如何连接各区</td>
+<td>画出前景、中景、远景，说明两条可走通的路线</td>
+<td>俯视图与反向机位</td>
+</tr>
+<tr>
+<td>二　生活痕迹</td>
+<td>限制人物出镜，同时留下动作结果</td>
+<td>选一个人刚做完的动作，写出两件被改变的物品</td>
+<td>一张能读懂动作的近景</td>
+</tr>
+<tr>
+<td>三　材质</td>
+<td>写材质经历过什么</td>
+<td>标出接水处、最常被摸的位置以及背光面</td>
+<td>同一机位、同一曝光下的对照</td>
+</tr>
+<tr>
+<td>四　动态</td>
+<td>指出哪些东西互相影响</td>
+<td>一个阵风先吹起什么，什么会延迟，哪里是固定端</td>
+<td>连续一小段原速试片</td>
+</tr>
+<tr>
+<td>五　运镜</td>
+<td>为每段指定第一次出现的内容</td>
+<td>给出何时靠近、绕过哪件东西、把什么留到最后</td>
+<td>带秒数的关键帧和俯视路径</td>
+</tr>
+<tr>
+<td>六　风格</td>
+<td>把情绪、时段和光线绑在一起</td>
+<td>把“温暖”写成低角度日光擦过屋脊，阴面仍能分辨颜色</td>
+<td>一组亮部、阴面与远景裁切</td>
+</tr>
+<tr>
+<td>七　规格</td>
+<td>给硬指标与明确禁用手段</td>
+<td>写时长、帧率、尺寸、曝光、色彩流程，明确能否用插帧</td>
+<td>可读的工程设置和解码记录</td>
+</tr>
+<tr>
+<td>八　协作</td>
+<td>要求一轮一轮拿实帧说话</td>
+<td>为每轮定一个问题、一个责任人、一个复查动作</td>
+<td>旧图、修改、新图、遗留问题</td>
+</tr>
+<tr>
+<td>九　交付</td>
+<td>工程、结果和复盘一起交</td>
+<td>补充哪个版本能外发，哪个版本只能本地留存</td>
+<td>另一台机器打开并核对的清单</td>
+</tr>
+</tbody>
+</table></div>
+<h2>三处可以改得更精确</h2>
+<h3>1　把大词换成一个可反驳的判断</h3>
+<p>“电影级写实”能说明审美方向，却很难帮人决定先改哪儿。把它缩到一个画面里。</p>
+<blockquote>
+<p>先做两张低成本试帧。木桩迎光面能读出纤维，水线附近有色差，接触水面时倒影随浪被打断。再移到另一侧，确认痕迹贴在木桩上。</p>
+</blockquote>
+<p>验收时依次关掉细纹、灯光和海面位移。找出对读图影响最大的一项，把资源花在那里。想学这个判断，去看<a href="#process">第 3 课的水线和漆面</a>。</p>
+<h3>2　分清愿望、硬约束、允许取舍</h3>
+<p>原文要在十秒内完成贴水、绕船、越舷、看城，还希望缓慢升起。实拍路径长约 159 米，末段必须迅速拉开。速度峰值约 39.72 m/s。若悠缓感更重要，可以更早离开船舷、收窄路线，或延长时长。</p>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>写法示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不可变</td>
+<td>全程一个镜头，24 fps，10 秒，不要人声</td>
+</tr>
+<tr>
+<td>优先</td>
+<td>甲板生活痕迹看得见，收尾能同时认出主船和城市</td>
+</tr>
+<tr>
+<td>可调整</td>
+<td>航线路径、与物体的相对距离、哪一秒开始后撤</td>
+</tr>
+<tr>
+<td>冲突时</td>
+<td>先交两个低清剪影方案，用同一速度播放后选择</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3　把后来做过的决定也写进任务单</h3>
+<p>很多返工源于把第一次写的需求当成最终版本。这个项目后来增加了换机、补渲、回收和手机小版，明确取消旁白，最后只允许小版影片公开。初稿里要求的完整序列仍在原项目归档中，公开包另有范围。</p>
+<p>建议每次只记一行变更，保留前后边界。</p>
+<pre><code class="language-text">决定　沿用已确认画面。只改配乐和环境拟音，无人声。
+保留　原摄影机、帧序、时长和上一版声音。
+复查　新旧视频流相同，声轨从 0 秒开始，手机端有声播放到结束。
+分发　公开 1080p 小版，本地保留母版和原始序列。
+</code></pre>
+<h2>一次换题练习</h2>
+<p>把港口换成原创的山谷气象站。选一条你愿意让观众第二遍才发现的小线索。</p>
+<ul>
+<li><strong>线索</strong>　雨量杯外壁有一块刚被手指擦掉的雾气。</li>
+<li><strong>关系</strong>　风向袋先绷直，湿布条稍后抬起，远处低云缓慢横移。</li>
+<li><strong>揭示</strong>　镜头钻出廊桥前，山脊始终被檐口遮住。</li>
+<li><strong>失败条件</strong>　开头已经看见全景，或者越过立柱时画面只剩一片黑。</li>
+</ul>
+<p>把这四句填进<a href="#brief">空白模板</a>。先让同伴复述看见事物的先后次序。复述不出来，就改时间段和视线指向，再开 Blender。</p>
+<div class="ends"><a href="#original">← 00　原始任务书</a><a href="#prompts">02　分步提示词 →</a></div></article>
+<article id="prompts" data-name="02　分步提示词" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/02-prompts.md" download>下载原文 ↓</a></div><h1>02　九段可以单独复制的提示词</h1>
+<p><a href="#reading">上一课，拆解任务书</a> · <a href="#process">下一课，七轮修改</a></p>
+<p>这些文本是<strong>根据实际经验重新编写的教学示例</strong>。项目最初收到的九节要求保存在<a href="#original">原始任务书</a>。新例子统一使用原创的山谷气象站，换成你有权使用的题材即可。已做完的阶段可跳过。若没有安装 Skill，把对应文档一并交给能读文件的助手。</p>
+<h2>A　先写能拍的提案</h2>
+<pre><code class="language-text">用 $blender-one-take 帮我设计一条原创的 8 秒 Blender 一镜到底。
+山谷雨停，气象站里没人。开头看见有一块被擦干的雨量杯，结尾第一次看到山脊。
+让观众感觉有人刚出去检查风速仪。只用真实三维空间，另一个斜后方机位也要成立。
+先把我的描述写成一页任务书。区分硬约束、可调整项和材料缺口。
+交付四段镜头表、五个验证帧和最可能失败的三件事。只做方案，暂不正式渲染。
+</code></pre>
+<p><strong>看回复</strong>　应有“山脊何时才露出来”的答案。只有物品清单时，请补一列“这个物品第一次进入镜头的时间”。</p>
+<h2>B　把时间拆成帧</h2>
+<pre><code class="language-text">8 秒，24 fps，从第 1 帧开始。F1 贴玻璃杯口，F37 沿护栏移向风速仪，
+F85 过廊桥门洞，F145 绕出檐口，F192 山脊与仪器同框。
+请用米制，给出每段高度、视线、对焦物、遮挡物与留给声音的空间。
+输出起止帧都包含在内的四段表。标记哪些值是假设，哪些要打开工程量取。
+如果门框穿帮，先缩短路径，保留一镜到底和第一次看见远山的时刻。
+</code></pre>
+<p><strong>核对</strong>　1–36、37–84、85–144、145–192。共 36 + 48 + 60 + 48 = 192 帧。F192 从 7.9583 秒开始显示。</p>
+<h2>C　搭体块，交试拍</h2>
+<pre><code class="language-text">在 [新的工作目录] 建立可编辑副本，沿用已确认的提案。先用量杯、栏杆、立柱、
+仪器和山体的简化几何定比例。在相同坐标系布置主摄与斜后方校验相机。
+用已有 Blender 先渲 640×360 的五个验证帧，再渲 F79–90 连续片段。
+给我图片和原速片段，标出穿插、意外泄露的远景和转向过急的位置。
+每项都附具体帧号。保留第一轮文件，完成后停在试拍阶段。
+</code></pre>
+<p><strong>验收</strong>　12 帧片段应为 0.5 秒。看门框越过画面的方向是否突然反转。先用体块解决视线，避免等精细材质渲完才发现走错了路。</p>
+<h2>D　逐轮修订与分工</h2>
+<pre><code class="language-text">只改上轮列出的最影响读图的一处问题。保留旧版，另存下一版。
+这轮先测试固定端和风向。护栏不动，风向袋先响应，湿布条稍后抬起。
+给出同机位前后图、原速小段、剩余问题和下一轮优先级。
+有并行协作能力时，让空间、动态、摄影分别检查同一批实帧，由一人合并；
+没有并行能力时分三次复核，注明实际做法。请勿同时覆盖同一个工程。
+</code></pre>
+<p>可把这一段中的“固定端和风向”换成杯壁水迹、背光反射或手持物尺度。测试材质时要锁住光线和相机。</p>
+<h2>E　批准正式批次时使用</h2>
+<pre><code class="language-text">试拍版本 [文件名与摘要] 已通过。允许在 [新目录] 渲染 F1–192。
+目标 1920×1080、24 fps、RGB 16 位 PNG，前缀 take_，四位补零。色彩和采样按已核对工程。
+先以正式设置输出一帧，核实位深、尺寸、活动相机、时间和可用空间。
+通过后分批完成，记录版本、设备、耗时和异常。已有帧先校验再复用，失败时保留证据。
+任何降采样、换色彩管理或改镜头需要单独决定。不要上传或删除源文件。
+</code></pre>
+<h2>F　暂停与移交</h2>
+<pre><code class="language-text">先暂停这个项目的续渲。确认已完成文件落盘，区分正在写入的临时文件。
+只读检查现有序列，按实际缺帧生成任务清单，列出不连续区间。
+整理一个可搬走的副本，含打包工程、jobs.json、scripts、续渲说明和交接单。
+核对清单及工程 SHA-256。接手机器已安装 Blender。不复制本机环境或账号配置。
+现在不继续出图，不清理原机帧。返回交接包目录和可单独转发的一段说明。
+</code></pre>
+<p><strong>下一台机器</strong>　把<a href="#handoff">第 5 课的 WorkBuddy 指令</a>和解压目录一同交给它。若使用新的任务清单，接手机器必须配套使用本 Skill 的脚本。</p>
+<h2>G　收回序列</h2>
+<pre><code class="language-text">原任务清单位于 [路径]，原机保留帧在 [路径]，回传根目录是 [路径]。
+先核验任务身份、每张图的结构和摘要，独立静帧另算。报告缺少的日志与不一致项。
+预检通过后，允许在 [全新的合并目录] 复制合并，再校验一次。
+每处设备交界检查前后三帧，原速播放高风险区。不要自动删掉任意一边的输入。
+</code></pre>
+<h2>H　锁画后补声音</h2>
+<pre><code class="language-text">画面已经锁定。只做配乐、环境和近景拟音，无旁白、对白或歌唱。
+开场留一声水滴，近风速计时带出轴承声，掠过廊桥才有短风切，山脊出现时音乐展开。
+先交秒级声音提示单。用我有权使用的音源，保留来源和许可。
+输出 48 kHz 双声道终混及三条可相加分轨，每声道 384000 个采样点。
+保持原视频流和画面时间线。对比混音前后画面、响度、单声道兼容、片尾和音画同步。
+</code></pre>
+<h2>I　把项目做成可以交给别人的教材</h2>
+<pre><code class="language-text">建立独立待发布目录。只复制我确认可分享的素材、分步提示词、真实试拍对照、
+可编辑工程、复现所需脚本与依赖、署名和限制。公开视频只保留一条小版，预算 [字节]。
+移除绝对路径、账号信息、隐藏缓存、私人日志和不允许分发的素材。
+从陌生读者的角度重走安装、打开、试跑、失败恢复和验收。
+先给出逐文件清单、大小、授权冲突和本地预览。等我确认才创建仓库和上传。
+</code></pre>
+<p><strong>换题时最容易漏掉的事</strong>　材料换掉后，声源和节奏也应该换掉。山谷里听见一声滑轮并不稀奇，但若镜头里从来没有绳索或吊具，这一声很可能让人出戏。</p>
+<div class="ends"><a href="#reading">← 01　九节原文拆解</a><a href="#process">03　七轮实拍复盘 →</a></div></article>
+<article id="process" data-name="03　七轮实拍复盘" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/03-making-of.md" download>下载原文 ↓</a></div><h1>03　从一根木桩到一座城，七轮实拍复盘</h1>
+<p><a href="#prompts">上一课，分段提示词</a> · <a href="index.html#process">离线对比滑杆</a> · <a href="#camera">下一课，摄影与机位</a></p>
+<p>第一次打开工程，可以从最小的 <code>01_layout.blend</code> 开始。以下两列尽量取同一时刻，有些轮次一起调整了取景、几何与灯光。只有明确控制其他条件的测试，才能把差异归给单项调整。图片可点开看细节。高清独立静帧和七个版本的下载方式见<a href="#files">文件地图</a>。</p>
+<h2>01　水面能不能先讲故事</h2>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>01_layout · 119 个物体</th>
+<th>07_steady · 1,119 个物体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/layout_0001.png" alt="起始体块，第一帧" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/steady_0001.png" alt="复拍第一帧，水纹、木桩与反射" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>第一版已经有船和城的体积。问题在画面下沿。木桩接水的位置过低，第一眼很难感到摄影机就贴着海面。先下调视线，再处理焦点和天空亮度，把大尺度起伏与小尺度法线分开。看<a href="gallery/stages/tidal_0001.png">中间的近岸试验</a>时，先找木头上的旧水线，再找浪头此刻碰到的位置。</p>
+<p><strong>自己试</strong>　把相机抬高 0.5 米，保持焦距不变。拍一张，问同伴哪张更能让人想起海浪的声音。</p>
+<h2>02　船头很大，为什么还是觉得小</h2>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>第一轮船艏，前桅出框</th>
+<th>后移机位，保留水线和帆旗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/hull_01_Bow.png" alt="初次独立船艏机位" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/steady_01_Bow.png" alt="修正后的独立船艏机位" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>到 <code>02_sunny.blend</code>，场景已增至 375 个物体。观看船舷时，人会用钉头、板缝和缆绳的宽度推断整艘船的尺度。倒角两侧法线过于平滑，红漆板就像膨起来的软垫。先拆开法线，再缩窄接缝亮带。</p>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>F80 · 原涂层</th>
+<th>F80 · 雕刻和磨损测试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/hull_0080.png" alt="平整的表面" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/varnish_0080.png" alt="同几何、同机位的表面变化" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>这对漆面图可用来学控制变量。把船头缩到手机宽度再看一遍。如果细纹几乎消失，仍应当能靠轮廓、亮边和接缝读出结构。</p>
+<h2>03　泊位决定收尾方向</h2>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>F240 · 从艉侧看过去</th>
+<th>F240 · 改到艏侧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/hull_0240.png" alt="主帆几乎只剩一条边" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/berth_0240.png" alt="能读到帆面图案与水城的末帧" /></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>03_berth.blend</code> 有 457 个物体。栈桥增加木桩、斜撑、货筐和渔网。四根系缆以船端和岸端为约束，两端距离变化时调整弧垂。另一件影响更大的事发生在相机上。原先的后撤方向让帆面只剩薄边。把航线移到船艏一侧，最后才能同时读到帆徽和喷泉。</p>
+<p><strong>自己试</strong>　在<a href="gallery/stages/berth_08_Quay.png">栈桥机位</a>沿一根绳找两端。再播放船体浮动最明显的两秒，观察节点是否跟着正确的一端走。</p>
+<h2>04　一秒认出造船厂</h2>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>初次试拍</th>
+<th>复拍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/dock_03_GalleyLa.png" alt="原船厂两根吊臂相叠" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/steady_03_GalleyLa.png" alt="厂牌、木料、船肋和作业坡" /></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>04_docks.blend</code> 有 481 个物体。试拍里吊臂互相遮挡，厂名也被挡住。移动机位后，厂牌靠近栈桥尽头，长料、绳圈、工作台和正在排布的船肋连成一条工序。</p>
+<p><strong>自己试</strong>　先遮住厂牌。还能从木料如何运入、吊臂指向哪里、船肋如何下水推断这里的用途吗？认不出时优先调整三件大物体的位置。</p>
+<h2>05　让小船有地方停，也有路可以走</h2>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>桥洞离镜头太近</th>
+<th>后退，露出岸线和入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/quays_04_Canal.png" alt="早期桥洞" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/fleet_04_Canal.png" alt="运河两侧开始可读" /></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>05_fleet.blend</code> 有 708 个物体。<a href="gallery/stages/dock_0240.png">早期外港</a>加入船队后变成<a href="gallery/stages/fleet_0240.png">这一版</a>。密度提高也带来新的错误。抽查摇摆后的艇缘，13 号艇与浮码头侧缘曾有约 3.1 厘米的横向投影重叠。把艇向外移、补承重板并让浮码头随浪起伏，最小横向间距变为约 49.4 厘米。</p>
+<p>这里测了 240 个整帧的局部投影。它可以发现明显接触风险，不能代替全场碰撞和载荷计算。修改发生在后续主工程里，旧版保留当轮状态。</p>
+<h2>06　雾放在哪里</h2>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>第五轮的港湾</th>
+<th>第六轮的晨光</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/fleet_0240.png" alt="船队加入后的全景" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/dawn_0240.png" alt="晨雾、瀑布与城市层次" /></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>06_dawn.blend</code> 有 1,117 个物体。约 14.5° 的低角度阳光擦过左侧建筑，局部烟雾用体积材质，远景使用距离雾。水股、落水飞沫和随流变化的表面分开处理。去<a href="gallery/stages/dawn_04_Canal.png">运河里看一眼</a>，检查桥底、遮棚和湿墙是否还能分开。</p>
+<p>这两轮同时改动了布景与光线。预览图的中位亮度同为 163/255，画面层次却有变化。原尺寸试拍又暴露出旗边窄亮线，随后局部调整了远雾曲线。遇到黑白交界问题时，单看亮度直方图很容易漏掉它。</p>
+<h2>07　让那桌早餐进镜</h2>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>第六轮，F143</th>
+<th>第七轮，F143</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/dawn_0143.png" alt="桌子靠近画沿" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/steady_0143.png" alt="调整俯角后看清甲板桌面" /></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>07_steady.blend</code> 有 1,119 个物体。加深俯视角，平滑转向。峰值角加速度从约 143 降到 71 度每平方秒。真正需要检查的时刻是眼睛先追着绳梯，随后转向桌面的那一瞬。把画面连起来看，留给观众的时间仍然很短。</p>
+<p>最后用结构图再检验一次路线。早期版本的喷泉与石墙颜色太接近，屋面也难读。重新分组后，蓝色的水路和金色的相机轨迹更容易追踪。</p>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>结构分区初次试拍</th>
+<th>重分颜色后的结构试拍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stages/study_01.png" alt="第一版结构图" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stages/draft.png" alt="修订结构图" /></td>
+</tr>
+</tbody>
+</table></div>
+<h2>留给下一位创作者</h2>
+<p>打开<a href="gallery/stages/">全部 33 张试帧</a>或<a href="gallery/districts.jpg">最终轨迹图</a>，挑一处你不满意的地方。固定当轮相机与显示设置，另存一个副本。只改一个可解释的变量，再拍一张。用下面四行记录结果。</p>
+<pre><code class="language-text">我最先看到的破绽是 ______，它出现在 F____。
+我只调整了 ______，保持 ______ 不变。
+新图能看清 ______，但在 ______ 处仍有问题。
+下一次用 ______ 帧的原速片段，验证 ______。
+</code></pre>
+<div class="ends"><a href="#prompts">← 02　分步提示词</a><a href="#camera">04　摄影与机位 →</a></div></article>
+<article id="camera" data-name="04　摄影与机位" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/04-camera.md" download>下载原文 ↓</a></div><h1>04　240 帧，先靠近，再退开</h1>
+<p><a href="#process">上一课，七轮修改</a> · <a href="data/camera.csv">下载机位表</a> · <a href="index.html#world">离线拖动航线</a> · <a href="#handoff">下一课，跨机补渲</a></p>
+<p><img loading="lazy" decoding="async" src="gallery/districts.jpg" alt="城市轴测与主航线" /></p>
+<p>顺着下方的金线找船。航线在船边转向，向外港退去。浅蓝水系说明闸口、桥孔和商铺如何连在一起。结构图单独关闭体积雾和起伏海面，便于读图。主工程保留原始水体和照明。</p>
+<h2>四段连续动作</h2>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>开始时的画面</th>
+<th>同一段里接着发生什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/shots/f001.jpg" alt="F1 贴水" /></td>
+<td><strong>0–2 秒 · F1–48</strong>　摄影机离平均海平面 1.024 m。焦点约 7.69 m。让木桩、船身和倒影分成三层，观众先知道自己在水上。</td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/shots/f049.jpg" alt="F49 船舷" /></td>
+<td><strong>2–5 秒 · F49–120</strong>　沿缆绳接近，逐渐抬头。狮首成为尺度锚点。近景允许帆顶出框，完整帆形留给结尾。</td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/shots/f121.jpg" alt="F121 越舷" /></td>
+<td><strong>5–8 秒 · F121–192</strong>　先减速俯看早餐，再后撤。前桅掠过画面后，船帆会再遮住一部分建筑。留足空间让遮挡物退出画面。</td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/shots/f193.jpg" alt="F193 拉开" /></td>
+<td><strong>8–10 秒 · F193–240</strong>　远处喷泉开始进入构图，近处主船仍在右侧。末帧才看到完整的上下关系。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>挑四张容易看漏的画面</h2>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>F83 · 3.42 秒，舷侧与狮首</th>
+<th>F115 · 4.75 秒，绳梯扫过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/shots/f083.jpg" alt="舷侧近景" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/shots/f115.jpg" alt="前桅近景" /></td>
+</tr>
+<tr>
+<td><strong>F143 · 5.92 秒，短暂看清餐桌</strong></td>
+<td><strong>F169 · 7 秒，回退时前帆遮住城市</strong></td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/shots/f143.jpg" alt="越舷后看到桌子" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/shots/f169.jpg" alt="回退时的遮挡" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>建议先静音播放一次，再拖到 F115 和 F169。先后两次从不同方向掠过的绳索，能帮助观众感到摄影机已经转向。观察原速的 F110–125 和 F165–180，分辨运动模糊、几何穿插和编码误差。</p>
+<h2>机位表怎样读</h2>
+<p>以米为单位。起始帧 F1 对应 0 秒。<code>(帧号 − 1) ÷ 24</code> 得到该帧的开始时间。末帧 F240 从 9.9583 秒开始，显示至 10 秒。36 mm 横向画幅，180° 快门对应约 1/48 秒曝光。以下是正式工程的整帧抽样。</p>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>帧</th>
+<th style="text-align:right">时刻 s</th>
+<th style="text-align:right">海拔 m</th>
+<th style="text-align:right">焦距 mm</th>
+<th style="text-align:right">对焦 m</th>
+<th style="text-align:right">光圈</th>
+<th style="text-align:right">速度 m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">0.000</td>
+<td style="text-align:right">1.02</td>
+<td style="text-align:right">31.97</td>
+<td style="text-align:right">7.69</td>
+<td style="text-align:right">ƒ/5.6</td>
+<td style="text-align:right">3.65</td>
+</tr>
+<tr>
+<td>49</td>
+<td style="text-align:right">2.000</td>
+<td style="text-align:right">1.97</td>
+<td style="text-align:right">28.96</td>
+<td style="text-align:right">15.78</td>
+<td style="text-align:right">ƒ/4.06</td>
+<td style="text-align:right">6.72</td>
+</tr>
+<tr>
+<td>121</td>
+<td style="text-align:right">5.000</td>
+<td style="text-align:right">12.70</td>
+<td style="text-align:right">24.01</td>
+<td style="text-align:right">11.39</td>
+<td style="text-align:right">ƒ/5.55</td>
+<td style="text-align:right">11.53</td>
+</tr>
+<tr>
+<td>143</td>
+<td style="text-align:right">5.917</td>
+<td style="text-align:right">14.83</td>
+<td style="text-align:right">24.00</td>
+<td style="text-align:right">19.03</td>
+<td style="text-align:right">ƒ/5.87</td>
+<td style="text-align:right">5.24</td>
+</tr>
+<tr>
+<td>169</td>
+<td style="text-align:right">7.000</td>
+<td style="text-align:right">16.92</td>
+<td style="text-align:right">24.00</td>
+<td style="text-align:right">45.03</td>
+<td style="text-align:right">ƒ/7.11</td>
+<td style="text-align:right">25.96</td>
+</tr>
+<tr>
+<td>193</td>
+<td style="text-align:right">8.000</td>
+<td style="text-align:right">20.35</td>
+<td style="text-align:right">24.00</td>
+<td style="text-align:right">75.20</td>
+<td style="text-align:right">ƒ/7.97</td>
+<td style="text-align:right">36.74</td>
+</tr>
+<tr>
+<td>240</td>
+<td style="text-align:right">9.958</td>
+<td style="text-align:right">24.90</td>
+<td style="text-align:right">24.00</td>
+<td style="text-align:right">138.73</td>
+<td style="text-align:right">ƒ/8</td>
+<td style="text-align:right">22.33</td>
+</tr>
+</tbody>
+</table></div>
+<p>从 F143 到 F240 焦距保持 24 mm，看见的城市却越来越完整。变化来自摄影机后撤。若只在原地把焦距改短，前景船体和远处街区之间的遮挡关系不会以同样方式变化。</p>
+<p>路径约 158.99 m。转向时对前后各 13 帧做对称平滑。F203–204 之间峰值约 39.72 m/s，属于快速虚拟航拍。四分之一帧检查共 957 个采样点，F125.75 离主船几何约 0.744 m。检查范围限于取样路径与相关船模，不能用来指导现实飞行。</p>
+<h2>八台独立摄影机</h2>
+<p>在 <code>WaterSeven_Film.blend</code> 副本中按名称找到相机，设置表中的帧号后，将选中相机设为活动相机。默认键位可用 Ctrl + 小键盘 0，或在场景属性中指定相机。检查取景，用新路径保存。恢复动画时切回名称以 <code>00</code> 开头的 Primo。俯视图拍摄时关闭合成远雾，完成后再恢复。</p>
+<div class="table photos"><table>
+<thead>
+<tr>
+<th>船艏 · 01_Bow · F63 · 24 mm</th>
+<th>正面全景 · 02_Fountain · F157 · 26 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stills/W7_01_Bow.jpg" alt="船艏与双帆" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stills/W7_02_Fountain.jpg" alt="正面全景" /></td>
+</tr>
+<tr>
+<td><strong>船厂 · 03_GalleyLa · F132 · 32 mm</strong></td>
+<td><strong>运河 · 04_Canal · F178 · 26 mm</strong></td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stills/W7_03_GalleyLa.jpg" alt="厂牌与船肋" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stills/W7_04_Canal.jpg" alt="桥下入口与商铺" /></td>
+</tr>
+<tr>
+<td><strong>东南高位 · 05_HighTide · F229 · 24 mm</strong></td>
+<td><strong>俯视 · 06_Chart · F209 · 25 mm</strong></td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stills/W7_05_HighTide.jpg" alt="两岸关系" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stills/W7_06_Chart.jpg" alt="全城俯视" /></td>
+</tr>
+<tr>
+<td><strong>早餐 · 07_Deck · F144 · 25 mm</strong></td>
+<td><strong>栈桥 · 08_Quay · F48 · 26 mm</strong></td>
+</tr>
+<tr>
+<td><img loading="lazy" decoding="async" src="gallery/stills/W7_07_Deck.jpg" alt="甲板上的食物和餐具" /></td>
+<td><img loading="lazy" decoding="async" src="gallery/stills/W7_08_Quay.jpg" alt="栈桥与货物" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>八张图片由独立机位拍摄，帧号只决定场景中的时间。举例说，07_Deck 的 F144 与主镜头的 F144 同时发生，视点却不同。</p>
+<p><strong>练习</strong>　把 02_Fountain 复制一份，分别做“后移 20 米”和“缩短焦距”两种构图，将远处喷泉调到相近大小。对比主帆遮住了几扇闸门，记录你更喜欢哪种前后关系。</p>
+<div class="ends"><a href="#process">← 03　七轮实拍复盘</a><a href="#handoff">05　跨机补渲 →</a></div></article>
+<article id="handoff" data-name="05　跨机补渲" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/05-handoff.md" download>下载原文 ↓</a></div><h1>05　第二台电脑到底应该从哪一帧开始</h1>
+<p><a href="#camera">上一课，摄影与机位</a> · <a href="#transfer">续渲实操命令</a> · <a href="#sound">下一课，声音</a></p>
+<p><strong>这次最容易写错的一句指令是“已经有 80 帧，从第 81 帧接着渲”。</strong> 原机先渲了靠后的几个关键画面。照这个指令做，前面会漏掉五帧，后面又有五帧重复。</p>
+<h2>用实际帧号算出工作量</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>工作位置</th>
+<th>已完成的帧号，含两端</th>
+<th style="text-align:right">张数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原机 CPU</td>
+<td>1–75，115，143，169，200，240</td>
+<td style="text-align:right">80</td>
+</tr>
+<tr>
+<td>接手机器 GPU</td>
+<td>76–114，116–142，144–168，170–199，201–239</td>
+<td style="text-align:right">160</td>
+</tr>
+<tr>
+<td>接手机器，独立机位</td>
+<td>01–08，各自的相机与取景时刻见<a href="#camera">机位表</a></td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="data/handoff-example.json">历史分配表</a>保留了全部编号，供阅读和练习。它不能给新任务派工。新版 Skill 通过现有工程和文件生成自己的 <code>jobs.json</code>，和最初的制作脚本格式不同。每次渲染都应重新核对工程摘要。</p>
+<p>本例由 Blender 5.2.1 LTS 的 CPU 与 5.3.1 的 RTX 5070 / OptiX 接力。动画采用 Cycles、AgX、3840 × 2160、RGB 16 位 PNG、最多 16 次采样，独立静帧最多 32 次。按<a href="data/render.csv">逐张耗时记录</a>，两个动画批次均值约为 269.33 秒和 29.38 秒。两组画面不同，版本也有差异，不能据此推算同一镜头的硬件加速比。</p>
+<h2>原机准备什么</h2>
+<ol>
+<li>暂停新增任务，让正在写的图片完整落盘。确认工程已打包，另存 <code>shot.blend</code>，冻结后别再修改。</li>
+<li>把通过预检的本机帧留在原机 <code>here</code>。在工作目录使用<a href="#transfer">指南第一节</a>生成清单。若还没有一帧，先准备空的 <code>here</code>。</li>
+<li>把下面的目录复制给接手方。<code>scripts</code> 和 <code>references</code> 来自同一份 Skill。任务单用<a href="#task">这个模板</a>填写，尤其要写明是否获准开始正式渲染。验收前始终保留原机副本。</li>
+</ol>
+<pre><code class="language-text">Transfer/
+├── shot.blend
+├── jobs.json
+├── handoff.md
+├── scripts/
+│   ├── framekit.py
+│   └── export.py
+└── references/
+    └── handoff.md
+</code></pre>
+<p>为减少同名文件混淆，也可把工作目录里的任务单命名为 <code>TASK.md</code>，同步修改下面指令。通过可信途径把清单摘要单独交给接手方。</p>
+<h2>交给 WorkBuddy 或另一位助手</h2>
+<p>先把盘上的目录解压好，把首行换成那台机器上的实际目录。下面这段文字只指向上面的通用包。接手工具还需具备本地文件读取与执行命令的能力。</p>
+<pre><code class="language-text">本机接力目录是 [填解压后的 Transfer 目录]。Blender 已安装。
+请先读取根目录 handoff.md、jobs.json 和 references/handoff.md，检查任务范围与工程指纹。
+只运行来源已确认的 scripts/framekit.py。查看现有 Blender 和 Python，核实版本、相机、
+实际输出尺寸、位深、色彩、采样、外链、可用设备和磁盘空间。保持禁用自动执行。
+按手册先预检。任务单允许正式补渲且摘要一致时，只试渲一个待做帧。核对实际结果后，
+继续补齐 todo 中其余缺帧，中断后复核已经写完的文件。原机保留的帧不要再渲。
+动画放 Return/frames。仅在任务单列出独立机位时，另按机位与时刻放 Return/stills。
+完成后用 audit 的 return 范围生成 Return/report.json，记录版本、设备、耗时与异常，
+单独提供报告 SHA-256。回传整个 Return 文件夹。请勿上传、改动源工程或删除任何输入。
+若包格式不匹配、剩余空间不足或测试失败，保留已有成果，说明卡在哪一帧以及怎样恢复。
+</code></pre>
+<h2>回来时，为什么还要找一次原盘</h2>
+<p>这个案例里，先拷回来的目录里有画面，但记录并不齐全。回到原盘的 <code>Return</code> 根目录，才能把回传状态、渲染耗时和素材对应起来。若缺少对端报告，只能给本机现有文件新做一份检查报告，把它标为“收件后复核”。两种证据的来源要分清。</p>
+<ul>
+<li><strong>身份</strong>　批次清单、工程摘要和回传报告是否一致。哈希可以判断字节有无变化，不能单独证明原作者和渲染设备。</li>
+<li><strong>完整性</strong>　按清单找缺帧、同前缀越界、错位数、重叠、截断、错误尺寸、CRC 或解压失败。其他前缀和临时文件单列。检查记录中可用的相机和帧号。</li>
+<li><strong>合并</strong>　先执行不带 <code>--execute</code> 的合并预检。确认后写入全新目录，再校验完整范围。遇到冲突保留两份，查明原因再继续。</li>
+<li><strong>流畅性</strong>　检查每个交界附近的明暗、位置和运动，最后以原速播放。只有文件完整和视觉检查都通过，才能进入成片制作。暂存清理由持有人另行确认。</li>
+</ul>
+<h2>为什么有十个交界</h2>
+<p><img loading="lazy" decoding="async" src="gallery/seams.jpg" alt="跨机交界实帧对照" /></p>
+<p>交界分别在 75→76、114→115、115→116、142→143、143→144、168→169、169→170、199→200、200→201 和 239→240。单独插入一张早期试好的正式帧，会产生左右两个接缝。F240 正好在片尾，只有一个。</p>
+<p>本例用缩略图比较接缝的相邻帧平均绝对差与附近帧差中位数，比值约 0.94–1.02。这只是本批结果。快速遮挡、镜头闪光和有意停顿都可能改变帧差。请连看<a href="gallery/sequence.jpg">整段接触表</a>与原速视频，别把某个比值当作万能阈值。</p>
+<p><strong>练习答案</strong>　把 F143 错放到回传目录时，原机与对端应停在合并之前。本仓库的 <code>test_extra_kept_in_return</code> 通过六张极小的测试图复现了这一类错误。</p>
+<div class="ends"><a href="#camera">← 04　摄影与机位</a><a href="#sound">06　乐谱与拟音 →</a></div></article>
+<article id="sound" data-name="06　乐谱与拟音" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/06-sound.md" download>下载原文 ↓</a></div><h1>06　为什么在第 5.6 秒放一声餐具响</h1>
+<p><a href="#handoff">上一课，换机接力</a> · <a href="listen.html">打开离线试听台</a> · <a href="#practice">下一课，安装和实操</a></p>
+<p><img loading="lazy" decoding="async" src="gallery/stills/W7_07_Deck.jpg" alt="早餐桌出现在甲板一角" /></p>
+<p>先看一遍<a href="media/WaterSeven_Moments.mp4">小版影片</a>。第二遍只听拟音，跳到 5.34 秒。镜头俯下去时，先有一声稍闷的木头声，随后是几下很轻的瓷器碰撞。如果声音放到全城出现时，观众已经离开桌边，声源就变得难以解释。</p>
+<h2>画面给声音排时间</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>这一刻听什么</th>
+<th>设计理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–0.8 秒</td>
+<td>风浪贴近，0.27 秒起有气泡，约 0.66 秒木块与金属滑轮发声</td>
+<td>眼睛看见水，耳朵补上栈桥的材质和距离</td>
+</tr>
+<tr>
+<td>1.9–4.5 秒</td>
+<td>系具受力、帆布抖动，音乐由竖琴和长笛带出，圆号加入</td>
+<td>船体变大时给它重量，避开满屏持续的低频轰鸣</td>
+</tr>
+<tr>
+<td>4.77–5.32 秒</td>
+<td>一短一轻的风切掠过桅杆</td>
+<td>方向由右向左，接上近物的运动</td>
+</tr>
+<tr>
+<td>5.59–5.89 秒</td>
+<td>木桌碰撞与几次瓷器余响</td>
+<td>只有这里才让餐具进入听觉前景</td>
+</tr>
+<tr>
+<td>6.25–7.9 秒</td>
+<td>风切和帆布换方向，弦乐逐渐展开</td>
+<td>视点已经后撤，音像也需要改变</td>
+</tr>
+<tr>
+<td>8.214 秒到结束</td>
+<td>回到 D 大调主和弦，海声留在尾部</td>
+<td>给船和城同框的瞬间留一个落点</td>
+</tr>
+</tbody>
+</table></div>
+<p>《清晨的泊位》是为这段镜头写的器乐短曲。6/8 拍，附点四分音符每分钟 75 拍。起点设在 0.214 秒，一个大拍长 0.8 秒，一小节长 1.6 秒。五小节后正好是 8.214 秒。编曲记录了 119 个事件，准备了 49 个单音采样，实际使用其中 38 个。片中无人声、对白和旁白，也没有使用原作配乐。</p>
+<h2>三次试听</h2>
+<ol>
+<li><strong>最初的环境</strong>　用音频包中的 <code>sound/Laguna_48k.wav</code>，只听波浪、风、海鸥和木结构的声音。</li>
+<li><strong>音乐第一次合入</strong>　播放 <code>compare/First_score_mix.wav</code>。听开场的器乐是否被近浪压住，再听越过桅杆时的风声。</li>
+<li><strong>终混</strong>　播放 <code>sound/Film_48k.wav</code>。近浪中频、风切和滑轮共鸣都收轻了。再到<a href="listen.html">试听台</a>把“环境”逐渐降到 50%，试着听出港湾在什么时候失去了距离感。试听台中的三条 16 位 FLAC 是单独制作的教学副本。</li>
+</ol>
+<h2>在 Blender 中换轨</h2>
+<p>打开 <code>WaterSeven_Film.blend</code> 副本，切换至视频序列编辑器。五条声音都已内嵌。先静音第 1 轨，再打开第 2–4 轨，就能分别调整音乐、港湾和近景细节。第 5 轨保留最早的环境混音。</p>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>通道</th>
+<th>声音</th>
+<th>默认</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Film</td>
+<td>开</td>
+<td>成片终混</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Music</td>
+<td>关</td>
+<td>音乐分轨</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Harbour</td>
+<td>关</td>
+<td>环境分轨，对应 Ambience.wav</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Foley</td>
+<td>关</td>
+<td>近景拟音，对应 Details.wav</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Laguna</td>
+<td>关</td>
+<td>早期环境版，仅用于对比</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>只用一套混音。</strong> 第 1 轨和第 2–4 轨同时启用会重复叠加。音频包中的 <code>sound/Prints</code> 三条 WAV 已经应用统一的总线增益，在 0 秒对齐、原音量相加即可还原终混。01–08 是更早的工作分轨，尚有处理步骤。</p>
+<h2>从原始录音和单音重算</h2>
+<p>解压 <code>05-WaterSeven-Audio.zip</code>，进入 <code>WaterSeven-Audio</code>。以下命令假定当前已经激活独立 Python 环境。建议 Python 3.12。依赖的安装可能需要联网，素材已随包携带。</p>
+<pre><code class="language-sh">python -m pip install -r requirements-audio.txt
+python tools/remix.py --out take-01
+</code></pre>
+<p>第一次只与原版比较时可在第二条命令末尾加 <code>--check</code>，文件字节不同会返回失败并保留输出。不同库、硬件或 FFmpeg 版本可能产生微小差别。脚本只向一个新目录写入，下次使用 <code>take-02</code>。已有仓库源码时，也可在仓库根目录运行 <code>python tools/remix.py --assets &quot;解压后的音频包目录/assets&quot; --out take-01</code>。</p>
+<ul>
+<li>改<a href="src/audio/score.py">配乐事件</a>可以调整乐器进入的时间。<a href="src/audio/orchestra.py">采样器</a>处理音高、力度、空间和衰减。</li>
+<li><a href="src/audio/sound.py">港湾环境</a>混合两段外部录音与程序声音。<a href="src/audio/foley.py">近场拟音</a>中搜索 <code>5.605</code> 就能找到餐具。</li>
+<li><a href="src/audio/mix.py">混音</a>管理增益曲线和峰值。运行后打开 <code>take-01/rebuild.json</code> 和 <code>take-01/production/audio/mix.json</code>。用 <code>take-01/sound/Film_48k.wav</code> 试听结果。</li>
+<li>个人练习可把第一处餐具响声延后 0.4 秒，再还原。保留两份结果做盲听，检查观众是否还会把声音归到桌上。</li>
+</ul>
+<h2>验收</h2>
+<p>母带双声道 48 kHz，每声道 480,000 个采样点。打包环境下重新生成的 WAV 与参考终混哈希相同，三条分轨相加后的最大绝对误差约为 2.33 × 10⁻¹⁰。发布小版解码实测约 −15.3 LUFS、真峰值 −1.9 dBTP。两声道与参考音轨的估计偏移均为零采样。参见<a href="data/film.json">成片实测</a>及<a href="#credits">素材授权</a>。</p>
+<p>这些数字是这段影片的一次测量。手机外放能否听清、单声道有没有丢掉主体和片尾是否被突然截断，还要实际听。</p>
+<div class="ends"><a href="#handoff">← 05　跨机补渲</a><a href="#practice">07　安装与练习 →</a></div></article>
+<article id="practice" data-name="07　安装与练习" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/07-practice.md" download>下载原文 ↓</a></div><h1>07　把 Skill 带去做你自己的镜头</h1>
+<p><a href="#sound">上一课，声音</a> · <a href="#skill">Skill 全文</a> · <a href="#files">下一课，文件地图</a></p>
+<p>只想练习写需求时，阅读<a href="#reading">原文拆解</a>，另存<a href="#brief">空白任务书</a>就够了。做一次完整的跨机练习才需要 Blender 和视频编码器。</p>
+<h2>带走哪一个文件夹</h2>
+<p>下载 <code>01-blender-one-take.zip</code> 并解压，或从仓库复制 <code>skills/blender-one-take</code>。它完全独立，包含使用说明、四份参考指南、三份模板、一个小型练习工程、两个脚本、界面信息和许可。它不需要这里的城市、模型、录音或影片。</p>
+<pre><code class="language-text">blender-one-take/
+├── SKILL.md
+├── LICENSE
+├── agents/openai.yaml
+├── assets/       brief.md · handoff.md · acceptance.md · shot.blend
+├── references/   first-second.md · shots.md · handoff.md · finish.md
+└── scripts/      framekit.py · export.py
+</code></pre>
+<h3>在 Codex 使用</h3>
+<ol>
+<li>先读 <code>SKILL.md</code> 和脚本。选择下列一个范围，把整个 <code>blender-one-take</code> 文件夹复制进去。同名目录存在时，先比较内容，避免覆盖。</li>
+<li>项目专用可以放到 <code>项目根目录/.agents/skills/blender-one-take/SKILL.md</code>。希望其他项目也能用时，macOS 和 Linux 的目录为 <code>~/.agents/skills/</code>，Windows 可从文件资源管理器进入 <code>%USERPROFILE%\.agents\skills\</code>。</li>
+<li>在目标项目新开会话，检查技能列表或输入下方示例。若未识别，先排查重复嵌套、错把 <code>SKILL.md</code> 存成 <code>SKILL.md.txt</code> 或打开了其他工作目录。重新启动客户端再试。以 <a href="https://developers.openai.com/codex/skills/">Codex 当前技能说明</a>为准。</li>
+</ol>
+<pre><code class="language-text">用 $blender-one-take 为山谷气象站写一条 8 秒一镜到底的镜头表。
+从雨量杯出发，越过廊桥后才出现山脊。先给 5 个验证帧，不启动渲染。
+</code></pre>
+<p>请确认助手能给出 F1、F37、F85、F145 和 F192 一类具体检查点，也能遵守只做方案的要求。目录里的 <code>agents/openai.yaml</code> 是界面提示。安装完成不代表客户端一定会显示特定按钮。</p>
+<h3>用其他助手或人工协作</h3>
+<p>把整份目录交给可读本地文件的助手，让它先读 <code>SKILL.md</code>，再按当前阶段读相应参考文件。普通聊天工具可以直接粘贴<a href="#prompts">分段提示词</a>。这份 Skill 不要求给任何人账号、密钥或远程访问权。能读文字与能在本地运行 Blender 是两项独立能力。</p>
+<h2>练习一　不打开 Blender，复现一次交接事故</h2>
+<p>在下载并解压的<strong>仓库根目录</strong>运行。需要 Python 3.10 或以上版本。Windows 可用 <code>py -3</code>，macOS 和 Linux 可用 <code>python3</code>。这一步只用标准库。</p>
+<pre><code class="language-sh">python -m unittest discover -s tests -v
+</code></pre>
+<p>测试在系统临时目录用六张极小 PNG 模拟原机持有 1、3、5，远端补 2、4、6。还会故意截断文件、弄坏 CRC、改动帧号、混入别批报告以及重复使用目标目录。预期全部用例通过。测试中的工程占位内容只供验证指纹，从不交给 Blender。单独下载 Skill 时没有仓库测试，可直接进入练习二。</p>
+<h2>练习二　做一秒真正的试片</h2>
+<ol>
+<li>使用 Skill 内的 <a href="skills/blender-one-take/assets/shot.blend">shot.blend</a> 练习。它是 5.2.1 LTS 保存的旋转立方体，Cycles CPU、2 次采样、F1–24、24 fps、320 × 180、100%、RGB 8 位 PNG。若使用较旧版本，自己用默认立方体另建同规格的 shot.blend，给它添加旋转动画。</li>
+<li>新建干净工作目录，放入工程、空的 <code>here</code> 以及复制来的 <code>scripts</code> 文件夹。下列练习在这一个目录执行。已安装的 Blender 需能从命令行调用，否则给每条 render 命令追加 <code>--blender &quot;本机 Blender 可执行文件的完整路径&quot;</code>。</li>
+<li>先做清单和预检。预期工作量是 24 帧，这时还没有执行渲染。</li>
+</ol>
+<pre><code class="language-sh">python scripts/framekit.py plan --blend shot.blend --frames here --prefix take_ --digits 4 --start 1 --end 24 --fps 24 --width 320 --height 180 --bits 8 --channels 3 --out jobs.json
+python scripts/framekit.py render --job jobs.json --blend shot.blend --frames Return/frames
+</code></pre>
+<p>确认设置、来源和资源预算后运行第一行。查看 <code>take_0001.png</code>，再跑其余几行。第二次 render 应只补 23 帧。示例把两台电脑模拟在同一台机器，用的是两个独立目录。</p>
+<pre><code class="language-sh">python scripts/framekit.py render --job jobs.json --blend shot.blend --frames Return/frames --limit 1 --execute
+python scripts/framekit.py render --job jobs.json --blend shot.blend --frames Return/frames --batch 4 --execute
+python scripts/framekit.py audit --job jobs.json --frames Return/frames --scope return --out Return/report.json
+python scripts/framekit.py merge --job jobs.json --base here --returned Return/frames --report Return/report.json --dest assembled
+python scripts/framekit.py merge --job jobs.json --base here --returned Return/frames --report Return/report.json --dest assembled --execute
+python scripts/framekit.py audit --job jobs.json --frames assembled --out full-report.json
+</code></pre>
+<p>最后一步需要已安装且支持 libx264 的 FFmpeg，或能提供相应 FFmpeg 的 imageio-ffmpeg。此处选择无声，方便单独检查画面。</p>
+<pre><code class="language-sh">python scripts/export.py --job jobs.json --frames assembled --silent --width 256 --budget-mb 0.30 --out practice.mp4
+</code></pre>
+<p>检查 <code>practice.qa.json</code>，预期 24 帧、1 秒、256 × 144、文件不超过 300,000 字节。想加声音，准备恰好一秒的自有 WAV，把 <code>--silent</code> 换成 <code>--audio mix.wav</code>，换一个新输出名。正式项目继续看<a href="#transfer">续渲指南</a>和<a href="#export">出片指南</a>。</p>
+<h2>练习三　验收别人交来的成果</h2>
+<p>用<a href="#accept">这张表</a>给同伴的短片做六项检查。每项能拿出证据得 1 分，只有口头说明先记为待验证。</p>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>看什么</th>
+<th>得分依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>讲清镜头</td>
+<td>静音看完能按顺序说出三个视觉事件</td>
+</tr>
+<tr>
+<td>空间成立</td>
+<td>相反角度的第二张图仍然能辨认相同的空间关系</td>
+</tr>
+<tr>
+<td>运动连续</td>
+<td>原速看过危险帧前后，固定端和对焦没有跳变</td>
+</tr>
+<tr>
+<td>过程可追</td>
+<td>同机位修改前后都有文件，残留问题写得明白</td>
+</tr>
+<tr>
+<td>交接可恢复</td>
+<td>故意遗漏一帧能被拦截，源文件仍然存在</td>
+</tr>
+<tr>
+<td>交付可用</td>
+<td>重新打开工程，成片播到结尾，获准分享的素材均能追溯来源</td>
+</tr>
+</tbody>
+</table></div>
+<p>若你愿意展示练习，挑两张有权分享的对比图，写清“哪一句要求改变了画面”。这比单独贴一张漂亮的结尾更方便别人继续学习。</p>
+<div class="ends"><a href="#sound">← 06　乐谱与拟音</a><a href="#files">08　下载与复现 →</a></div></article>
+<article id="files" data-name="08　下载与复现" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/08-files.md" download>下载原文 ↓</a></div><h1>08　下载、打开与检查文件</h1>
+<p><a href="#practice">上一课，安装 Skill</a> · <a href="#notes">下一课，参考与取舍</a> · <a href="#intro">回到首页</a></p>
+<h2>选择一种入口</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>拿哪些文件</th>
+<th>首先打开</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看 10 秒成片</td>
+<td><a href="media/WaterSeven_Moments.mp4">WaterSeven_Moments.mp4</a></td>
+<td>系统播放器</td>
+</tr>
+<tr>
+<td>看图文、拖动机位、试听三轨</td>
+<td>仓库主页的 Code → Download ZIP，完整解压</td>
+<td><a href="index.html">index.html</a>、<a href="#intro">guide.html</a>、<a href="listen.html">listen.html</a></td>
+</tr>
+<tr>
+<td>带走方法，换题拍</td>
+<td><code>01-blender-one-take.zip</code>，也可直接复制<a href="#skill">这个目录</a></td>
+<td><code>blender-one-take/SKILL.md</code></td>
+</tr>
+<tr>
+<td>改场景、摄影机和声轨</td>
+<td><code>02-WaterSeven-Project.zip</code></td>
+<td><code>WaterSeven-Project/WaterSeven_Film.blend</code></td>
+</tr>
+<tr>
+<td>逐版学习搭建</td>
+<td><code>03-WaterSeven-Stages.zip</code></td>
+<td><code>WaterSeven-Stages/versions/01_layout.blend</code></td>
+</tr>
+<tr>
+<td>收藏独立机位大图</td>
+<td><code>04-WaterSeven-Stills.zip</code></td>
+<td><code>WaterSeven-Stills/stills/</code></td>
+</tr>
+<tr>
+<td>改配乐与声音</td>
+<td><code>05-WaterSeven-Audio.zip</code></td>
+<td><code>WaterSeven-Audio/README.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>编号压缩包在 GitHub 仓库的 <strong>Releases → 对应版本 → Assets</strong> 中查找。GitHub 自动生成的 Source code 压缩包只包含仓库目录，不含这些独立附件。仓库内的 HTML 是离线文件，在 GitHub 网页点开会看到源码。下载并完整解压后双击 <code>index.html</code> 即可。几个压缩包互相独立，按需下载，别把不同包的同名文件叠在一起。</p>
+<h2>校验下载</h2>
+<p>从同一版本取得 <code>SHA256SUMS.txt</code>。把下载文件的计算结果和对应行的 64 位摘要逐字比对。示例使用 02 包，其他包只要更换文件名。</p>
+<pre><code class="language-sh"># macOS
+shasum -a 256 02-WaterSeven-Project.zip
+# Linux
+sha256sum 02-WaterSeven-Project.zip
+</code></pre>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\02-WaterSeven-Project.zip
+</code></pre>
+<p>有差异时停止解压，检查版本并重新下载。来自同一来源的校验值帮助识别损坏，不能单独保证来源可信。</p>
+<h2>先打开哪个 Blender 文件</h2>
+<ul>
+<li><strong>主工程</strong>　<code>WaterSeven_Film.blend</code>。九台相机，F1–240，24 fps，五条打包声轨。开场请跳到 F1，完整全景跳到 F240。相机名以 00 开头的是连续主镜头。打开副本并关闭自动执行脚本，先用实体模式在各集合间切换。要改混音，见<a href="#sound">声音课</a>。</li>
+<li><strong>结构图</strong>　<code>structure/WaterSeven_Survey.blend</code> 和 <code>structure/Districts_4K.png</code>。颜色编码和金色轨迹方便研究空间。最终光照看主工程。</li>
+<li><strong>阶段包</strong>　<code>versions/01_layout.blend</code> 到 <code>versions/07_steady.blend</code> 分别是布局、主船、系泊、船厂、外港、晨光和平滑镜头。另有 <code>WaterSeven.blend</code> 保留正式渲染时的场景和早期环境声，便于和带终混版比较。旧工程按当时状态保留，早期未完工是复盘的一部分。包内的 studies.html 可以离线筛选 122 张试帧，并直接阅读九份制作记录。</li>
+<li><strong>静帧包</strong>　八个独立相机，3840 × 2160、RGB 16 位 PNG。主镜头某个时刻的屏幕截图无法替代这些视角。</li>
+<li><strong>声音包</strong>　完整母带、三条可相加的 WAV、八条工作分轨、环境初版、第一遍配乐合听、事件表、单音采样、源录音、程序、依赖和授权。重建时不需要其他包。</li>
+</ul>
+<p>主工程与阶段文件以 Blender 5.2.1 LTS 打开核验。换机测试涉及 5.3.1。其他版本需自行检查节点、降噪、动画和序列编辑器行为。无须安装额外建模插件。不同版本和设备渲染出的噪点或色彩可能存在差异。</p>
+<h2>第一张图怎么试</h2>
+<ol>
+<li>在新目录复制主工程，另存测试版本。确认所有图片及声音都已打包。检查渲染路径及合成器输出节点，禁用不需要的外部输出。</li>
+<li>选 F143，先在副本设为 25% 渲染尺寸（960 × 540），使用本机可用的 Cycles 设备。渲染一张，检查桌面、栏杆和船舷。算力不足时先在实体视图检查相机。</li>
+<li>查看 F1 与 F240，确认活动相机、运动模糊和色彩。若要继续正式出片，恢复尺寸 100%，核实设置并另存。始终使用新的输出目录。</li>
+<li>需要自己从头渲染时，在<a href="#transfer">续渲手册</a>的建单命令中替换参数。本例原规格为 <code>--prefix W7_ --digits 4 --start 1 --end 240 --fps 24 --width 3840 --height 2160 --bits 16 --channels 3</code>。准备空的 <code>here</code>，先做一帧。新清单必须与本次实际工程对应。</li>
+</ol>
+<h2>能在仓库查到什么证据</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>能回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="data/scenes.json">scenes.json</a></td>
+<td>十个案例文件的摘要、物体数、打包情况和场景设置</td>
+</tr>
+<tr>
+<td><a href="data/camera.csv">camera.csv</a></td>
+<td>每一帧的相机位置、朝向、焦距、对焦、光圈和速度</td>
+</tr>
+<tr>
+<td><a href="data/render.csv">render.csv</a></td>
+<td>240 张动画帧与 8 张静帧的设备、采样上限和耗时</td>
+</tr>
+<tr>
+<td><a href="data/handoff-example.json">handoff-example.json</a></td>
+<td>两台机器各自负责哪些编号，以及独立静帧对应的相机</td>
+</tr>
+<tr>
+<td><a href="data/film.json">film.json</a></td>
+<td>唯一公开影片的字节数、媒体参数、解码、声音和本地播放结果</td>
+</tr>
+</tbody>
+</table></div>
+<h2>公开范围</h2>
+<p>公开视频仅有 1920 × 1080 的 <code>WaterSeven_Moments.mp4</code>。4K 成片、其他剪辑、完整动画序列、机器日志、安装环境、缓存和私有路径都不在分发包中。静态 4K 图片供构图学习。这里提供可编辑的 Blender 数据、独立 Skill、通用序列工具、声音代码和教学材料。<strong>从零生成整座城市的 Blender API 脚本未随本版发布。</strong> 使用现成工程可以修改场景、移动摄影机和重新渲染。</p>
+<p>使用及再分享请先看<a href="#rights">许可</a>和<a href="#credits">外部素材与权利边界</a>。Star 完全自愿。</p>
+<div class="ends"><a href="#practice">← 07　安装与练习</a><a href="#notes">09　参考与取舍 →</a></div></article>
+<article id="notes" data-name="09　参考与取舍" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="docs/09-notes.md" download>下载原文 ↓</a></div><h1>09　从参考资料到镜头决策</h1>
+<p><a href="#files">上一课，文件地图</a> · <a href="#credits">素材与权利</a> · <a href="#original">从头读任务书</a></p>
+<p><img loading="lazy" decoding="async" src="gallery/stills/W7_04_Canal.jpg" alt="运河的拱桥、商铺和水线" /></p>
+<h2>什么时间、什么地方</h2>
+<p>片名中的「06:41」是为这次创作选的清晨时刻。新船建成、还没有启航，甲板上留着早餐。正面泊位和无人的城市属于本次同人创作设想。</p>
+<p>原作可对照<a href="https://one-piece.com/comics/o34/index.html">漫画第 34 卷</a>、<a href="https://one-piece.com/comics/o35/index.html">第 35 卷</a>及动画<a href="https://one-piece.com/anime/321/index.html">第 321 集</a>、<a href="https://one-piece.com/anime/323/index.html">第 323 集</a>、<a href="https://one-piece.com/anime/324/index.html">第 324 集</a>。第一次抵达水城的时间和新船登场的时间需要分开。把船安排在正面泊位，是为了用一条航线同时看到船、船坞和高处喷泉。</p>
+<h2>一条参考只解决一个问题</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>想解答的具体问题</th>
+<th>参考从哪里来</th>
+<th>工程里做了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>怎么让人认出这是一座水路城市</td>
+<td>动画<a href="https://one-piece.com/anime/230/index.html">第 230 集</a>、<a href="https://one-piece.com/anime/232/index.html">第 232 集</a></td>
+<td>保留编号拱门、上升台地、蓝顶车站和喷泉这组轮廓，重新安排两岸的厂房</td>
+</tr>
+<tr>
+<td>船头、主帆和尾楼比例怎么读</td>
+<td><a href="https://bandainamco-bcpombucket1.s3.amazonaws.com/docs/answers/url/4573102592149.pdf">万代 Thousand Sunny 模型说明书</a></td>
+<td>对照主要轮廓与零件关系，独立制作船壳、甲板和索具。未附模型说明书或零件图</td>
+</tr>
+<tr>
+<td>人与小艇怎样到达同一家商铺</td>
+<td><a href="https://whc.unesco.org/en/documents/6436">联合国教科文组织，威尼斯与潟湖</a></td>
+<td>石桥供步行，桥孔留给小艇，岸线安排台阶和系泊位置</td>
+</tr>
+<tr>
+<td>造船厂为何要邻水</td>
+<td><a href="https://www.labiennale.org/en/venues/arsenale">威尼斯双年展，Arsenale</a></td>
+<td>厂房开向港池，工作面由仓库连接下水坡</td>
+</tr>
+<tr>
+<td>彩色民居怎样避免远景太碎</td>
+<td><a href="https://www.italia.it/en/liguria/la-spezia/vernazza">意大利旅游局，Vernazza</a></td>
+<td>以连续的赤陶屋顶统一不同墙色，低处用遮棚和晾衣增加尺度线索</td>
+</tr>
+</tbody>
+</table></div>
+<p>保存一条参考前，先写下它要解决的问题。构图讨论时可以给出处链接，不要把未获许可的截图、模型或原声直接塞进可下载资源包。</p>
+<h2>哪些地方用了近似</h2>
+<ul>
+<li><strong>城市</strong>　程序布置的 466 栋房屋、63 座桥、31 个摊位和 193 棵树共同组成街区。大多数建筑围绕外景拍摄设计，没有逐室搭建。没有模拟城市的完整交通和水上升降系统。</li>
+<li><strong>船与水</strong>　海面用形态键叠加行波，接近船体、木桩处另做泡沫和水滴。船只按起伏和摇摆曲线运动，缆绳弧垂按端点变化，帆布用程序变形。没有做全港船、浪、布料双向耦合求解。</li>
+<li><strong>制作规模</strong>　主工程打开后有 1,119 个物体、1,032 个网格对象、220 个材质、323 组形态键、285 个动作和 9 台相机。物体数不等于房屋、树木等实体数，合并网格会把许多构件放在同一对象中。</li>
+<li><strong>摄影与风格</strong>　近景焦点、天空光、湿木和陶瓦经过多轮修订。远处重复轮廓、细索在运动中的清晰度、末段撤离速度仍有改进空间。任务书中的“照片级”是创作目标。</li>
+</ul>
+<h2>留下可以验证的观察</h2>
+<p>初见模型时很容易先数窗户。建议先做三次不渲染的检查。切到俯视看水路有没有出口，躲到桥下看桥台是否落地，从相反方向看船帆背面的形状。最后花一次渲染预算复核最影响镜头的那个问题。拿到一张结果图和一个待解决问题，就可以开始自己的第一轮修改了。</p>
+<div class="ends"><a href="#files">← 08　下载与复现</a><a href="#skill">Skill 使用说明 →</a></div></article>
+<article id="skill" data-name="Skill 使用说明" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="skills/blender-one-take/SKILL.md" download>下载原文 ↓</a></div><h1>Blender 一镜到底</h1>
+<p>先用一句话说清这次要让观众看见什么变化。区分用户想学写任务书、只想改声音、需要接续渲染，还是希望从零做完整短片。只进行本次需要的工作。已有交付发生变化时，保留用户刚确认过的版本和上游素材。</p>
+<h2>从当前阶段进入</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>用户已经有什么</th>
+<th>先读</th>
+<th>这一步应拿到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一个画面想法、一份长需求</td>
+<td><a href="#brief">任务书模板</a>、<a href="#design">镜头设计</a></td>
+<td>关键画面、可测规格和第一轮试拍计划</td>
+</tr>
+<tr>
+<td>可打开的场景或低清样片</td>
+<td><a href="#design">镜头设计</a></td>
+<td>真实试帧、原因明确的修改和同机位对照</td>
+</tr>
+<tr>
+<td>断点、部分序列或第二台机器</td>
+<td><a href="#transfer">续渲指南</a>、<a href="#task">交接单</a></td>
+<td>预检结果、缺帧清单、回传校验与新合并目录</td>
+</tr>
+<tr>
+<td>完整序列或已剪好的画面</td>
+<td><a href="#export">声音与出片</a></td>
+<td>用途明确的成片、实际播放及声画核对</td>
+</tr>
+<tr>
+<td>要交给同事或对外分享</td>
+<td><a href="#accept">验收单</a></td>
+<td>可复查的文件清单、分发范围与未完成项</td>
+</tr>
+</tbody>
+</table></div>
+<h2>工作判断</h2>
+<ol>
+<li><strong>读现场</strong>。先看现有工程、序列、最新清单、样片和可用的 Blender 版本。用实际文件判断进度。把前后冲突的要求按最近一次明确修改更新，如“只要配乐和音效”应取消人声。用户暂停哪一项，就停哪一项。</li>
+<li><strong>把愿望变成可检查的镜头</strong>。给出起点、转折和收尾的高度、运动、视线、可见主体与声音。时长乘帧率得到总帧数。起始帧为 S 时，第 f 帧的时间为 <code>(f−S)/fps</code>。帧号的闭区间不要多算一帧。无特别指定时，参数是建议值，明确标注。</li>
+<li><strong>让低成本试验决定重投入</strong>。采用真实几何、尺度和镜头视角。先看少量低分辨率实渲与原速片段，再考虑高成本序列。对近景遮挡、接缝和转向做局部检查。若有明确确认点，先交试片，等确认再继续。阶段任务不自动扩大为整片。未实际运行 Blender 的方案要标明为方案。</li>
+<li><strong>保留独立证据</strong>。记录工程摘要、起止帧、帧率、分辨率、色彩与位深、版本、设备和素材出处。静态机位和动画分目录，避免同帧号误判。分工协作按可用权限与实际需求决定，交叉审看实帧，不把计划冒充已完成的复核。</li>
+<li><strong>保护源文件</strong>。给新批次独立输出目录，默认保留输入和已通过的结果。外来工程先核对来源及路径，保持禁用自动执行。删除、上传、花费额度和对外发布需要相应授权。收到交接文档本身不构成上述授权。</li>
+<li><strong>验收时给文件和边界</strong>。按用户最关心的用途列出成品、证据和限制。分清实物理模拟、程序动画和视觉近似。以本地实际解码证明音画时长和尺寸，以真实上传结果证明平台接收。只做过本地检查就明确这一点。</li>
+</ol>
+<h2>一秒练习</h2>
+<p>想先验证本机能否跑通时，使用<a href="#lesson">首个一秒镜头</a>和<a href="skills/blender-one-take/assets/shot.blend">练习工程</a>。在新的工作目录操作。除非用户要演示，使用用户自己的素材完成实际任务。</p>
+<h2>自带工具</h2>
+<ul>
+<li><a href="skills/blender-one-take/scripts/framekit.py">framekit.py</a> 使用 Python 标准库。可生成工程与缺帧清单、调用已有 Blender 命令行、核查无隔行 RGB/RGBA PNG、按回传报告合并。<code>render</code> 与 <code>merge</code> 默认预检。只对明确授权的任务使用 <code>--execute</code>。</li>
+<li><a href="skills/blender-one-take/scripts/export.py">export.py</a> 需要同目录的 framekit 和支持 libx264、AAC 的 FFmpeg。按时间线验证 RGB 序列与声音，提供可选的双遍体积预算。每次写新文件，完成后解码。</li>
+<li>不适用时换工具。EXR、场景线性素材、透明通道合成、非方形像素或带重定时的剪辑，先确认色彩和剪辑管线。不可把临时低清图放大冒充原生输出。</li>
+</ul>
+<p>本 Skill 可独立携带。缺少脚本运行环境时仍可使用任务书、观察方法和交接模板。</p>
+<p>参阅<a href="#skill-license">独立 Skill 许可</a>。</p>
+<div class="ends"><a href="#notes">← 09　参考与取舍</a><a href="#brief">空白任务书 →</a></div></article>
+<article id="brief" data-name="空白任务书" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="skills/blender-one-take/assets/brief.md" download>下载原文 ↓</a></div><h1>可直接填写的拍摄任务书</h1>
+<p>将方括号改成自己的内容，删除没有用的行。“待定”表示允许提出建议，不表示已经做过测试。</p>
+<h2>成片目的</h2>
+<p>请用 Blender 制作 [地点与主体]。第一眼要看清 [近处线索]，最后才让观众看到 [空间关系或揭示]。观众应感到 [情绪]。交付用途为 [作品集 / 课程 / 手机分享 / 内部预览]。</p>
+<p>我已有 [原创素材、工程、录音与授权范围]。可参考 [影像或现实资料] 中的 [可观察特征]。必须保留 [结构、比例、风格]。不要出现 [明确排除项]。</p>
+<h2>观众能发现的细节</h2>
+<ul>
+<li>近处有 [材质如何受力、磨损或受潮]，它应该在 [时间段] 可辨认。</li>
+<li>中景用 [尺度锚点、运动物件、生活痕迹] 说明空间。</li>
+<li>远景用 [剪影、光线或透视] 收束视线。</li>
+<li>一个共同的 [风、重力、潮汐或其他驱动] 影响 [哪些对象]。需要真实求解的是 [对象]，可用程序近似的是 [对象]。</li>
+<li>要能从 [另一个方位] 拍摄。用换机位截图验证空间关系。</li>
+</ul>
+<h2>连续机位</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>时间段</th>
+<th>相机位置、速度和视线</th>
+<th>今次首次出现的画面</th>
+<th>同期声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[起点]</td>
+<td>[离地高度、前进方向]</td>
+<td>[线索]</td>
+<td>[近处声源]</td>
+</tr>
+<tr>
+<td>[接近]</td>
+<td>[焦距、运动和对焦点]</td>
+<td>[主体]</td>
+<td>[音乐何时进入]</td>
+</tr>
+<tr>
+<td>[转折]</td>
+<td>[要避开的障碍物]</td>
+<td>[细节]</td>
+<td>[近处拟音]</td>
+</tr>
+<tr>
+<td>[收尾]</td>
+<td>[停留或远离、构图余量]</td>
+<td>[揭示]</td>
+<td>[音乐如何收束]</td>
+</tr>
+</tbody>
+</table></div>
+<h2>制作和验收</h2>
+<ul>
+<li>工具版本 [ ]，可用设备 [ ]，预算 [时间 / 算力 / 空间]。</li>
+<li>宽 × 高 [ ]，帧率 [ ]，时长 [ ]，帧号 [起止，含两端]。快门 [ ]，色彩管理 [ ]，中间格式与位深 [ ]。</li>
+<li>音乐 [ ]，环境 [ ]，拟音 [ ]，人声 [明确需要 / 明确不要 / 待问]。</li>
+<li>本次先交 [提案 / 实渲试帧 / 片段 / 成片]。允许继续到 [节点]。满足 [验收条件] 后才开正式批次。</li>
+<li>最后需要 [可编辑工程、序列、静帧、声音、分享版、迭代记录]。小版体积预算 [字节]。只在 [范围] 内写文件。哪些内容可公开 [ ]。</li>
+<li>若资源不足，先报告影响最大的限制和可验证的替代办法。列出本次真实跑过的测试与尚未实测的部分。</li>
+</ul>
+<div class="ends"><a href="#skill">← Skill 使用说明</a><a href="#task">换机交接单 →</a></div></article>
+<article id="task" data-name="换机交接单" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="skills/blender-one-take/assets/handoff.md" download>下载原文 ↓</a></div><h1>发给接手电脑的任务单</h1>
+<p>我给你的根目录是 [填本机可读的解压目录]。这次只负责 [缺帧 / 预检 / 独立静帧]，允许执行到 [明确范围]。完成后交还结果，不代发，不删除。</p>
+<ol>
+<li>在目录中找到 [工程文件名]、[任务清单]、[scripts 目录]。核对清单 SHA-256 [填原机给出的值]、工程 SHA-256 和文件数量。有多个同名或不同批次时先检查内容与指纹。无法确认时说明冲突，保留现状。</li>
+<li>先找已安装的 Blender [建议版本] 和 Python。检查相机、输出规格、外链、可用设备、磁盘、色彩管理及采样。设备改变时记录真实型号与渲染后端。避免覆盖原工程和系统偏好。</li>
+<li>原机持有 [帧段]。本机应补 [帧段，以核实后的任务文件为准]，独立静帧另列 [相机名、帧号及输出名，或无]。动画目录为 Return/frames，静帧目录为 Return/stills。</li>
+<li>按随附指南先做只读预检。已获正式续渲授权时先试一个缺帧，检查实际输出、耗时和相邻画面，再继续剩余任务。中断后重新核对，保留已通过的图片。若实际渲染与任务书不符，停止有问题的批次，不擅自降规格。</li>
+<li>交回 Return 整个目录，包含帧、独立静帧（如有）、帧哈希报告、实际版本、设备、耗时与异常说明。缺项要列清。交回前重算哈希，使用可信通道另报清单摘要。</li>
+<li>暂存清理和最终合并由 [负责人] 在确认主目录全部校验后处理。不要运行其他批次附带的脚本。</li>
+</ol>
+<div class="ends"><a href="#brief">← 空白任务书</a><a href="#accept">交付验收表 →</a></div></article>
+<article id="accept" data-name="交付验收表" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="skills/blender-one-take/assets/acceptance.md" download>下载原文 ↓</a></div><h1>交付验收单</h1>
+<p>每项填写「已实测 / 有差异 / 未验证 / 不适用」，写下证据文件。保留用来做判断的失败样例。</p>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标与本轮边界</td>
+<td>这次负责哪几项，哪些已取消，哪些等确认</td>
+</tr>
+<tr>
+<td>独立打开</td>
+<td>复制工程到无原素材的目录，禁用自动执行后检查外链与动画</td>
+</tr>
+<tr>
+<td>布景</td>
+<td>两个不同方向的实渲；遮挡、穿插、重复、材质近景</td>
+</tr>
+<tr>
+<td>时序</td>
+<td>起止帧、时间戳、帧率、丢帧、重复、跨设备接缝</td>
+</tr>
+<tr>
+<td>静帧</td>
+<td>相机名、拍摄帧号、分辨率和独立文件</td>
+</tr>
+<tr>
+<td>声音</td>
+<td>配乐/环境/拟音/人声、响度、真峰值、首尾和单声道试听</td>
+</tr>
+<tr>
+<td>体积与格式</td>
+<td>时长、尺寸、编解码器、实测字节和预算</td>
+</tr>
+<tr>
+<td>验证</td>
+<td>逐帧解码、全速回放、目标客户端是否真实测试</td>
+</tr>
+<tr>
+<td>资源</td>
+<td>各项来源、署名、许可、能否分发原始素材</td>
+</tr>
+<tr>
+<td>公布前</td>
+<td>只检查候选副本。检查嵌套归档、PNG 元数据、工程内嵌路径、用户名及不应公开的母版</td>
+</tr>
+<tr>
+<td>回滚</td>
+<td>原工程指纹、独立新目录、上一个有效版本和待处理事项</td>
+</tr>
+</tbody>
+</table></div>
+<p>简短交付语句可写成“[文件] 是给 [用途] 的版本。已检查 [指标]，实际 [结果]。还没验证 [项目]。原文件在 [位置]。”</p>
+<div class="ends"><a href="#task">← 换机交接单</a><a href="#lesson">一秒练习 →</a></div></article>
+<article id="lesson" data-name="一秒练习" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="skills/blender-one-take/references/first-second.md" download>下载原文 ↓</a></div><h1>做一秒真正的试片</h1>
+<p>这是独立的本地练习，无须外部项目文件。用 Python 3.10 或更新版本，Windows 可以把 python 换成 py -3，macOS 和 Linux 可以用 python3。</p>
+<ol>
+<li>使用 Skill 内的 <a href="skills/blender-one-take/assets/shot.blend">shot.blend</a> 练习。它是 5.2.1 LTS 保存的旋转立方体，Cycles CPU、2 次采样、F1–24、24 fps、320 × 180、100%、RGB 8 位 PNG。若使用较旧版本，自己用默认立方体另建同规格的 shot.blend，给它添加旋转动画。</li>
+<li>新建干净工作目录，放入工程、空的 <code>here</code> 以及复制来的 <code>scripts</code> 文件夹。下列练习在这一个目录执行。已安装的 Blender 需能从命令行调用，否则给每条 render 命令追加 <code>--blender &quot;本机 Blender 可执行文件的完整路径&quot;</code>。</li>
+<li>先做清单和预检。预期工作量是 24 帧，这时还没有执行渲染。</li>
+</ol>
+<pre><code class="language-sh">python scripts/framekit.py plan --blend shot.blend --frames here --prefix take_ --digits 4 --start 1 --end 24 --fps 24 --width 320 --height 180 --bits 8 --channels 3 --out jobs.json
+python scripts/framekit.py render --job jobs.json --blend shot.blend --frames Return/frames
+</code></pre>
+<p>确认设置、来源和资源预算后运行第一行。查看 <code>take_0001.png</code>，再跑其余几行。第二次 render 应只补 23 帧。示例把两台电脑模拟在同一台机器，用的是两个独立目录。</p>
+<pre><code class="language-sh">python scripts/framekit.py render --job jobs.json --blend shot.blend --frames Return/frames --limit 1 --execute
+python scripts/framekit.py render --job jobs.json --blend shot.blend --frames Return/frames --batch 4 --execute
+python scripts/framekit.py audit --job jobs.json --frames Return/frames --scope return --out Return/report.json
+python scripts/framekit.py merge --job jobs.json --base here --returned Return/frames --report Return/report.json --dest assembled
+python scripts/framekit.py merge --job jobs.json --base here --returned Return/frames --report Return/report.json --dest assembled --execute
+python scripts/framekit.py audit --job jobs.json --frames assembled --out full-report.json
+</code></pre>
+<p>最后一步需要已安装且支持 libx264 的 FFmpeg，或能提供相应 FFmpeg 的 imageio-ffmpeg。此处选择无声，方便单独检查画面。</p>
+<pre><code class="language-sh">python scripts/export.py --job jobs.json --frames assembled --silent --width 256 --budget-mb 0.30 --out practice.mp4
+</code></pre>
+<p>检查 <code>practice.qa.json</code>，预期 24 帧、1 秒、256 × 144、文件不超过 300,000 字节。想加声音，准备恰好一秒的自有 WAV，把 <code>--silent</code> 换成 <code>--audio mix.wav</code>，换一个新输出名。正式项目继续看<a href="#transfer">续渲指南</a>和<a href="#export">出片指南</a>。</p>
+<div class="ends"><a href="#accept">← 交付验收表</a><a href="#design">镜头设计手册 →</a></div></article>
+<article id="design" data-name="镜头设计手册" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="skills/blender-one-take/references/shots.md" download>下载原文 ↓</a></div><h1>先设计观众看到的变化</h1>
+<h2>四段只是一个起点</h2>
+<p>原创例子是一座山谷气象站。镜头从挂着雨滴的量杯贴近探测仪，穿过廊桥，最后回望整条山脊。8 秒、24 fps、从 1 开始。先在 16:9 画面里画三条简单轮廓，确认看见山脊之前不提前泄底。</p>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>截点</th>
+<th>机位与焦点</th>
+<th>低成本检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>玻璃杯口，离平台 0.65 m</td>
+<td>杯口是否切断远处天际线</td>
+</tr>
+<tr>
+<td>F37</td>
+<td>沿护栏靠近，焦点转向风速计</td>
+<td>叶片与栏杆是否连成一团</td>
+</tr>
+<tr>
+<td>F85</td>
+<td>穿过廊桥门洞</td>
+<td>主点和近裁剪面是否越过立柱</td>
+</tr>
+<tr>
+<td>F145</td>
+<td>抬升绕出檐口</td>
+<td>镜头运动是否比云层还抢眼</td>
+</tr>
+<tr>
+<td>F192</td>
+<td>山脊和探测仪同框</td>
+<td>静音播放也能辨认故事终点吗</td>
+</tr>
+</tbody>
+</table></div>
+<p>不要照抄秒数。起点和终点空间距离除以时长只是直线平均速度的下限。实际曲线要按相邻帧的位移再算速度。若观众来不及辨认最后的主体，先尝试缩短路径、让遮挡更早退场，或按用户允许的范围延长镜头。</p>
+<h2>试拍与迭代</h2>
+<ol>
+<li>锁定实际尺寸锚点。用大体块和真实相机测视线、近裁剪面、过门净距，换到俯视和反向视角检查。不要拿剪影远景替代用户明确要求的可绕拍空间。</li>
+<li>给相机记录时间、位置、欧拉角或四元数、传感器适配、焦距、光圈和焦点距离。不要将镜头变焦误认为拍摄位置改变带来的视差。重要物体要能在多帧内看清。</li>
+<li>先渲难点，再做原速播放。至少包含开头、收尾、最靠近障碍物的帧及其前后。对快速摆动按半帧或四分之一帧检查。点到网格的距离只证明采过的点，不能替代整台摄影机的安全包络。</li>
+<li>选一处真正影响画面的破绽。固定机位、分辨率与曝光，尽量一次只改一个变量。留下「旧图、观察、处理、新图、剩余问题」。不同时间的画面可用于讲构图，不用来证明某种材质更好。</li>
+<li>低清通过后再抽真实输出尺寸，观察降噪抹纹、细绳闪动、亮边、积水反射和阴影断层。采样参数只作为上限记录。时间与空间按实跑的不同帧估算，另留重试与归档余量。</li>
+</ol>
+<h2>可选协作</h2>
+<p>若用户安排多人，可拆成考据、空间与结构、主体、表面、运动、光线、摄影七类观察。让每个角色只写自己负责的模块或评审记录，由一人合并工程。不要让两个进程同时覆盖同一份 .blend。单人也可以依次切换观察角度。</p>
+<div class="ends"><a href="#lesson">← 一秒练习</a><a href="#transfer">续渲命令手册 →</a></div></article>
+<article id="transfer" data-name="续渲命令手册" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="skills/blender-one-take/references/handoff.md" download>下载原文 ↓</a></div><h1>跨机续渲与回收</h1>
+<p><strong>已经收到 Return、原机帧和原始 jobs.json？</strong> 直接从第 3 节开始。核验与合并无需 .blend，也无需重新生成任务清单。</p>
+<p>以下命令从一个自选工作目录运行。将 Skill 中的 <code>scripts</code> 文件夹复制过来，保留两个脚本的相对位置。示例使用 Python 3.10 以上，Windows 可将 <code>python</code> 换成 <code>py -3</code>，macOS / Linux 也可用 <code>python3</code>。命令各自独占一行，无需改系统偏好。</p>
+<h2>1　冻结输入</h2>
+<p>原机只把已完整写完的帧放进 <code>here</code>，无旧帧时创建空目录。把打包好的工程另存为 <code>shot.blend</code>，确认开场帧、活动相机、焦距、色彩管理、采样、位深、运动模糊和渲染尺寸百分比。保存后再做清单。不要把不同镜头或工程版本混到同一批。</p>
+<pre><code class="language-sh">python scripts/framekit.py plan --blend shot.blend --frames here --prefix take_ --digits 4 --start 1 --end 192 --fps 24 --width 1920 --height 1080 --bits 16 --channels 3 --out jobs.json
+</code></pre>
+<p>文件名应为 <code>take_0001.png</code> 至 <code>take_0192.png</code>。按你的文件修改。支持连续正帧号、固定补零位数、8/16 位、无隔行 RGB 或 RGBA PNG，检查数据块 CRC、解压长度、逐行过滤器和可读的 tEXt 帧号。它不执行色彩评价、降噪评价或像素内容鉴定。同前缀的数字帧若超出清单范围、位数不对或与原机留存帧重叠，工具会停下并列出文件名。其他前缀的文件要单独清点。日志中“缺帧”是分配给第二台机器的待做项，计划阶段允许缺帧，验收阶段不允许。</p>
+<p>把 <code>shot.blend</code>、<code>jobs.json</code>、<code>scripts/</code> 和已填写的<a href="#task">交接单</a>带到接手机器。不要拷走原机的唯一副本。另传清单摘要，不以文件夹名称或显卡型号选批次。</p>
+<h2>2　接手机器</h2>
+<p>先核对收到的文件、可信来源和清单指纹。外来工程可能包含文件输出节点、外部缓存或依赖驱动器，在副本中检查路径和资源。禁用自动执行不能隔离所有风险。工具使用已有 Blender 命令行，保留工程里的活动相机、帧率、采样和尺寸。指定 PNG 及输出路径。请先核对工程内设置，清单不会把错误设置自动改成正确设置。</p>
+<pre><code class="language-sh">python scripts/framekit.py render --job jobs.json --blend shot.blend --frames Return/frames
+</code></pre>
+<p>上一步不启动 Blender。已经获得续渲授权时，先试一个缺帧再继续。Blender 不在 PATH 时，在命令末尾加 <code>--blender &quot;已安装程序的完整路径&quot;</code>。Cycles 可用 <code>--device CPU</code> 或实测可用的设备，如 <code>OPTIX</code>。不要只凭 GPU 名称假设可用。</p>
+<pre><code class="language-sh">python scripts/framekit.py render --job jobs.json --blend shot.blend --frames Return/frames --limit 1 --execute
+python scripts/framekit.py render --job jobs.json --blend shot.blend --frames Return/frames --batch 4 --execute
+python scripts/framekit.py audit --job jobs.json --frames Return/frames --scope return --out Return/report.json
+</code></pre>
+<p>重复执行 render 会跳过目录里通过结构核验的任务帧。每份清单必须使用独立回传目录，避免旧版本合格图片混进来。断电前完成的帧照常复核，.batch- 开头的临时目录不供播放。异常文件先放进独立隔离目录，保留证据。报告使用新文件名，工具不覆盖旧报告。有额外机位静帧时单独用原工程切换摄影机，按交接单对应时间渲染，再核对 Return/stills。</p>
+<h2>3　原机归档</h2>
+<p>把 <code>Return</code> 整个带回来。对照清单摘要和接手机器发来的报告哈希，再用<strong>原机的</strong> jobs.json 进行核对。第一次合并只预检，第二次才新建目录。预留完整序列所需的额外空间。</p>
+<pre><code class="language-sh">python scripts/framekit.py audit --job jobs.json --frames here --scope kept
+python scripts/framekit.py merge --job jobs.json --base here --returned Return/frames --report Return/report.json --dest assembled
+python scripts/framekit.py merge --job jobs.json --base here --returned Return/frames --report Return/report.json --dest assembled --execute
+python scripts/framekit.py audit --job jobs.json --frames assembled --out full-report.json
+</code></pre>
+<p>没有回传报告时，使用第 2 节的 <code>audit --scope return</code> 命令对现有文件做独立检查并补写一份<strong>注明在本机生成</strong>的报告。它只能证明当前文件状态，不能证明来自对端的原始哈希。重叠或冲突先分开，不用后写入的文件自动覆盖。任何失败均保留两边输入。目标目录部分写入时改用新的目录复核。</p>
+<h2>4　检查工具看不见的部分</h2>
+<ul>
+<li>翻看报告中的相机、场景与采样信息。有些输出没有这些字段。报告和哈希不能证明文件确由某台机器渲染。</li>
+<li>逐一查看机器交接点前后三帧，再原速播放整段。检查天空、反射、肤色或墙面亮度、透明边缘、纹理跳动、相机漂移。存在 ICC 差异时先比较显示变换和实际画面。</li>
+<li><code>byte_duplicates</code> 只提示文件字节完全相同。不同元数据可能包着相同像素，有意停格也可能合法。任何清理都要同时满足合并验证通过、范围明确和有删除授权。</li>
+</ul>
+<div class="ends"><a href="#design">← 镜头设计手册</a><a href="#export">声音与出片手册 →</a></div></article>
+<article id="export" data-name="声音与出片手册" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="skills/blender-one-take/references/finish.md" download>下载原文 ↓</a></div><h1>配乐、拟音和成片</h1>
+<h2>给声音安排位置</h2>
+<p>用秒或帧号写四列提示单。每一列分别写画面事件、声源、远近/声像和变动原因。例如玻璃杯在前景时水滴短促，接近风速仪时留下金属轴承声，越过门框只听见一次风切声，山谷展开时再让弦乐进入。用音乐的留白给主体声音让位。先确认是否要人声，不要从“声音完整”推断要解说。</p>
+<p>保留可重调的配乐、环境与拟音。交付可相加的分轨时，统一起始点、采样率及总线增益。测试叠加是否还原终混，避免把完整终混与分轨一起打开。示例 8 秒 × 48,000 Hz 为每声道 384,000 个采样点。若用 Blender 后台导出声音，命令返回时文件仍可能在写，等待写入完成并验证实际采样长度。</p>
+<h2>仅换音轨</h2>
+<p>先核对现成影片尺寸、首尾时间、片长和新音轨时长。若原视频兼容 MP4，可直接复制视频流。下面的命令会丢弃原音轨，输出新文件。先确认视频所需声音已全部混在 mix.wav 内。两个输入应已经对齐，不使用自动裁短来掩盖时长差异。</p>
+<pre><code class="language-sh">ffmpeg -n -i picture.mp4 -i mix.wav -map 0:v:0 -map 1:a:0 -map_metadata -1 -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 256k -movflags +faststart with-sound.mp4
+</code></pre>
+<h2>从 PNG 制作主版与小版</h2>
+<p>从同一份已检查的显示色 RGB PNG 合成。已通过 AgX 输出的图片不重复施加 AgX。场景线性 EXR 要先完成 OCIO 显示转换。此时不要使用下面的命令直接读 EXR。透明素材先正确合成背景。</p>
+<p>用 <code>framekit.py plan</code> 建立原始任务（见<a href="#transfer">续渲指南</a>），即使不换机，也可对完整的 assembled 目录生成一份无待做项的任务。确认每张图已按连续帧号排列。工具需要含 libx264 和 AAC 的 FFmpeg，可通过 <code>--ffmpeg</code> 指定程序或使用现有 imageio-ffmpeg。Python 脚本不安装软件。</p>
+<pre><code class="language-sh">python scripts/export.py --job jobs.json --frames assembled --audio mix.wav --out master.mp4
+python scripts/export.py --job jobs.json --frames assembled --audio mix.wav --width 1280 --budget-mb 8 --out share.mp4
+</code></pre>
+<ul>
+<li>如果明确要无声样片，把 <code>--audio mix.wav</code> 换成 <code>--silent</code>。工具默认原始尺寸、H.264、8 位 4:2:0、方形像素。音轨按 48 kHz 双声道 AAC 处理。已有文件不覆盖。</li>
+<li>预算单位为十进制 MB。160,000 字节对应 <code>--budget-mb 0.16</code>，8,000,000 字节对应 <code>--budget-mb 8</code>。先按时长、声音与封装开销估算目标视频码率，再双遍编码。最多尝试三轮，超过预算时不给出未达标文件。压缩严重时，优先考虑更合适的分辨率和重新评估预算。</li>
+<li>逐项读取同名 <code>.qa.json</code>。检查首帧、快速运动、暗部、收尾、静音/单声道与正常音量，至少一个播放器完整播完。AAC 解码允许一个音频包的填充误差，严格交付还应检查容器内音轨时长和首个时间戳。</li>
+<li>视频解码的 unique_frames 是去重计数，不代表动作一定连续。判断画面卡顿仍要看实际运动。某平台是否接受上传，取决于当前产品入口和规则。只有获准实测后才能报告上传结果。</li>
+</ul>
+<div class="ends"><a href="#transfer">← 续渲命令手册</a><a href="#rights">转载与许可 →</a></div></article>
+<article id="rights" data-name="转载与许可" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="LICENSE" download>下载原文 ↓</a></div><h1>Water Seven · 06:41</h1>
+<p>免费学习与署名非商业分享许可 1.0</p>
+<p>Attribution and Noncommercial Sharing License 1.0</p>
+<p>一　许可范围</p>
+<p>作者和贡献者仅就自己实际拥有且有权许可的表达授予以下许可。本许可适用于本项目中未另行标明许可的原创文档、脚本、编排、工程内容、图片与影音中的自有部分。原作品元素和第三方素材见 THIRD_PARTY.md。独立 Skill 适用其随附的 LICENSE。</p>
+<p>二　可以做的事</p>
+<p>在遵守本许可和其他适用权利的前提下，任何人可以免费阅读、下载、运行、学习、复制、修改、翻译和改编这些内容，也可用于免费、非商业的教学、演示和交流。可以在非商业范围内免费转载和再分发原件或改编版。无需关注、点赞、Star、付费或提供个人信息。</p>
+<p>三　署名与转载</p>
+<p>公开使用、展示或再分发时，请在作品、说明页或随附文档的显著位置保留项目名称、原有署名、来源仓库完整链接和本许可说明。标明改动内容或写明未修改。分发工程、脚本或素材包时须一并保留本许可全文、相关第三方署名及其许可。不得去除原有权利声明、冒充原作者或暗示官方认可。</p>
+<p>四　不允许的用途</p>
+<p>未经相应权利人另行明确授权，不得对受本许可约束的内容实施下列行为。</p>
+<ol>
+<li>
+<p>售卖、转卖、付费下载、收取获取费用，或置于会员、付费社群、收费课程、付费网盘等收费渠道内提供。</p>
+</li>
+<li>
+<p>作为付费资源包、付费软件、商品、商业培训、客户委托、商业服务、广告宣传、带货或赞助推广的一部分。</p>
+</li>
+<li>
+<p>为获取商业利益或金钱报酬而复制、修改、运行、展示、传播或提供服务。换名、换格式、拆分或简单修改不会免除这些条件。</p>
+</li>
+</ol>
+<p>五　权利边界</p>
+<p>以上条款不限制一般方法、事实、独立创作或法律本已允许的使用。仅从中学习方法后独立创作的作品不自动受此许可限制。将受许可的脚本、工程或素材直接用于商业生产仍须另行取得许可。</p>
+<p>第三方内容依各自权利和许可处理，公有领域和 CC0 资源不因收录而受到额外限制。本项目不授予原作角色、场景、标志、商标、名称或其他第三方权利。未经权利人许可，不得把本声明理解为对整个同人场景或其所有要素的再许可。</p>
+<p>本许可不排除托管平台条款依法赋予的查看或派生仓库等权利。本项目按现状提供，在适用法律允许的范围内不作担保。违反条件时须停止相关使用并纠正。未明确授出的权利由相应权利人保留。</p>
+<p>English summary</p>
+<p>For the contributors' own licensable portions, study, run, copy, modify, translate and redistribute at no charge for noncommercial purposes. Preserve credits, the project name, the full original repository URL and this notice. Mark changes. Include applicable third-party notices with redistributed files. No sales, paywalls, paid courses, client work, advertising or other commercial exploitation without separate permission. No star required.</p>
+<p>This does not grant rights in ONE PIECE or other third-party materials. Independent works, ideas, lawful exceptions and separate third-party licenses are unaffected. No endorsement. Provided as is to the extent permitted by law. The Chinese text governs.</p>
+<div class="ends"><a href="#export">← 声音与出片手册</a><a href="#credits">素材与权利 →</a></div></article>
+<article id="credits" data-name="素材与权利" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="THIRD_PARTY.md" download>下载原文 ↓</a></div><h1>素材来源与权利边界</h1>
+<p>本项目是以《ONE PIECE》为背景的非官方学习与技术研究。与原作作者、出版社、动画制作方及有关权利人没有隶属、合作或背书关系。项目贡献者只能就自己有权许可的部分作出授权。</p>
+<h2>题材与参考</h2>
+<p>《ONE PIECE》原作归尾田荣一郎及相应权利人所有。七水之都、万里阳光号、帆旗图形、名称、造型等原作相关元素的权利仍归相应权利人。这里的建筑布局、镜头、材质和声音是为这次练习制作的。自行建模、免费分享、注明出处和教学用途都不自动产生原作授权。</p>
+<p>原作及现实港口资料仅作研究对照。详见仓库的「09　参考与取舍」。没有随包分发漫画扫描件、动画片段、第三方船模说明书、原作配乐或电影画面。原作资料可查 <a href="https://one-piece.com/">ONE PIECE 官方站</a>。对案例整体的再发布、改编或其他使用，请先自行确认所需的所有权利。参见<a href="https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html">《中华人民共和国著作权法》关于改编和信息网络传播的规定</a>。</p>
+<h2>实际入片素材</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>素材</th>
+<th>作者及原始声明</th>
+<th>在项目中如何使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://polyhaven.com/a/rocky_ridge_puresky">Rocky Ridge (Pure Sky)</a></td>
+<td>Greg Zaal，天空处理 Jarod Guest。<a href="https://polyhaven.com/license">Poly Haven CC0</a></td>
+<td>4096 × 2048 HDRI，嵌入 Blender 工程，用于天空、照明和反射</td>
+</tr>
+<tr>
+<td><a href="https://commons.wikimedia.org/wiki/File:Gull_1.ogg">Gull 1</a></td>
+<td>avphillips / PDSounds，来源页标为公有领域</td>
+<td>取样海鸥鸣叫，改变声像、距离和反射</td>
+</tr>
+<tr>
+<td><a href="https://commons.wikimedia.org/wiki/File:Waves.ogg">Waves</a></td>
+<td>Dsw4，来源页标为公有领域</td>
+<td>安大略湖岸水浪录音，选段、叠加和滤波</td>
+</tr>
+<tr>
+<td><a href="https://versilian-studios.com/vsco-community/">VSCO 2 Community Edition</a></td>
+<td>Versilian Studios 与社区演奏者，CC0 1.0。<a href="https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e">固定版本</a></td>
+<td>49 个准备采样，38 个进入配乐。音频包的 <code>assets/score/LICENSE</code> 与 <code>samples.json</code> 保留原许可、源路径和校验值</td>
+</tr>
+</tbody>
+</table></div>
+<p>单独取得上述材料时，以各自源站的权利声明为准。本项目没有为这些原材料增加非商业限制。曲目《清晨的泊位》为本片编写，海风、木构件、索具、帆布、瓷器和远处落水含程序合成的声音。</p>
+<h2>软件和实现</h2>
+<ul>
+<li>制作使用 <a href="https://www.blender.org/">Blender</a> 5.2.1 LTS 和 5.3.1，Cycles、AgX 及内置降噪。场景以可编辑的 .blend 数据分发，没有嵌入需要读者运行的 Python 脚本。此版不附调用 Blender Python API 的场景生成代码。可参见 <a href="https://www.blender.org/support/faq/">Blender 授权常见问题</a>。</li>
+<li>独立 Skill 的脚本为普通 Python 程序，按参数启动用户已有的 Blender 或 FFmpeg 进程。声音重建使用 Python、NumPy、SciPy、imageio-ffmpeg。其余制作和复核还用到了 Pillow、PyAV、FFmpeg、libx264 和 AAC。未附赠软件二进制文件、解释器、虚拟环境或个人配置。</li>
+<li>任务分解、程序生成、技术审查和文档整理使用了 AI 辅助。场景画面来自 Blender 工程的真实三维渲染。没有用图像变形补成动画。</li>
+<li>读者独立制作自己的练习时，可只带走通用 Skill、原创的立方体测试工程和空白模板，不需要复制任何同人素材。</li>
+</ul>
+<p>若发现署名错误或存在权利问题，请向仓库维护者提供涉及的相对路径、来源和简要说明。公开 Issue 请勿附个人证件、私人地址或未经许可的文件。</p>
+<div class="ends"><a href="#rights">← 转载与许可</a><a href="#contribute">一起改进 →</a></div></article>
+<article id="contribute" data-name="一起改进" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="CONTRIBUTING.md" download>下载原文 ↓</a></div><h1>一起改进这堂课</h1>
+<p>欢迎提问题、补充其他平台的测试结果，或展示你自己的原创镜头。Star 可以让项目更容易被再次找到，下载与使用不以 Star 为条件。</p>
+<h2>提问时尽量写清四件事</h2>
+<ol>
+<li>正在做哪一课，使用哪个版本的 Skill、Blender、Python 和系统。</li>
+<li>最小复现步骤，预期结果和实际结果。导出问题请带上帧率、分辨率、位深和文件名规则。</li>
+<li>它在第一次执行、断点恢复还是合并时出现。列出相关帧号。</li>
+<li>已脱敏的短日志或一张有权分享的图片。删去用户名、设备路径、访问凭据、私人对话和客户信息。</li>
+</ol>
+<h2>提交改动</h2>
+<ul>
+<li>小改动集中在单一主题。增加命令时注明从哪个目录运行，并给出输出位置和失败时的处理方法。</li>
+<li>修改序列脚本后，在仓库根目录执行 <code>python -m unittest discover -s tests -v</code>。补一个能重现原问题的测试。保留默认只预检、现有结果不覆盖的行为。</li>
+<li>修改教学文本时，在单独的 Python 环境安装 markdown-it-py（本版使用 4.3.0），从仓库根目录运行 <code>python tools/build_guide.py</code> 重新生成 guide.html，检查离线读本。原始任务书按存档处理，勘误另写。改动交互页时用桌面和手机宽度各验证一次。</li>
+<li>只提交有权按相关许可分享的内容。请勿提交影视片段、商业音乐、授权不清晰的图片、私有模型、账户数据、绝对路径、整段渲染或大型缓存。不要把需要独立许可的 Blender API 代码混入通用脚本。</li>
+<li>提交前阅读 <a href="#rights">LICENSE</a> 和 <a href="#credits">外部资源声明</a>。贡献者保留自己的权利，提交意味着同意所贡献部分采用对应目录的分发条款。</li>
+</ul>
+<h2>展示自己的练习</h2>
+<p>建议附上一张旧图、一张新图、你最初写的那句要求，以及验证修改是否有效的办法。也欢迎指出具体哪一段提示词让你卡住。</p>
+<div class="ends"><a href="#credits">← 素材与权利</a><a href="#english">In English →</a></div></article>
+<article id="english" data-name="In English" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="README.en.md" download>下载原文 ↓</a></div><h1>Water Seven · 06:41</h1>
+<p><a href="#intro">中文</a> · <a href="media/WaterSeven_Moments.mp4">Watch the 10-second film</a> · <a href="#skill">Reusable Skill</a> · <a href="#files">File guide in Chinese</a></p>
+<p><a href="media/WaterSeven_Moments.mp4"><img loading="lazy" decoding="async" src="gallery/poster.jpg" alt="The harbour at sunrise" /></a></p>
+<p>A camera skims the harbour, passes a moored ship, finds an unfinished breakfast and pulls back to reveal the city. This unofficial ONE PIECE fan study documents seven Blender scene revisions, one continuous camera path, a two-machine render and an original instrumental score.</p>
+<p><strong>Free for noncommercial learning and sharing with attribution. No sales or commercial use.</strong> If a technique here saved you a render, a GitHub star is appreciated and entirely optional.</p>
+<h2>Try it</h2>
+<ol>
+<li>Download and extract the repository ZIP. Open <code>index.html</code> locally for the film, camera tracker and before/after sliders. Open <code>listen.html</code> to isolate music, harbour ambience and close effects. The illustrated Chinese handbook is <code>guide.html</code>.</li>
+<li>Copy <code>skills/blender-one-take</code> into your project's <code>.agents/skills</code> directory, or read the Markdown files directly. The independent one-second exercise uses a rotating cube and no fan art. The default language is Chinese. Ask your assistant to answer in your language.</li>
+<li>Use Python 3.10+ for the frame tools. From the repository root, run <code>python -m unittest discover -s tests -v</code>. These offline checks use tiny temporary PNGs. Rendering requires a local Blender installation. Encoding requires FFmpeg with libx264 and AAC.</li>
+<li>For each numbered archive, use the repository's Releases section. Check the file against <code>SHA256SUMS.txt</code> before opening. Work in a copy and leave automatic script execution disabled.</li>
+</ol>
+<pre><code class="language-text">Use $blender-one-take to plan an eight-second original shot in a mountain weather station.
+Move from a rain gauge to the first glimpse of a distant ridge. Give me five test frames
+and the failure each should catch. Please reply in English. Do not start rendering yet.
+</code></pre>
+<h2>Release assets</h2>
+<div class="table sheet"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Standalone workflow, templates, scripts and a one-second Blender practice scene</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Editable film scene with five embedded audio strips, survey scene and map</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Seven checkpoints, original render project, 122 trial images, nine production notes and an offline contact sheet</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Eight independently composed 4K stills</td>
+</tr>
+<tr>
+<td>05</td>
+<td>48 kHz mix and stems, recordings, samples, score events and Python rebuild tools</td>
+</tr>
+</tbody>
+</table></div>
+<p>The only distributed movie is the 1920 × 1080, 24 fps H.264/AAC edition. The 4K master and full sequence stay out of the downloads. Source Blender projects were checked in 5.2.1 LTS. The scene is designed for exterior photography, with procedural motion. Blender API scene-generation scripts are excluded from this edition.</p>
+<p>This project is source-available under a <a href="#rights">custom noncommercial license</a>. Credit “Water Seven · 06:41 contributors”, keep the full source repository URL and license notices, and state your changes. No paywalls, paid courses, commercial client work or resale. Independent work and separately licensed third-party material are unaffected.</p>
+<p>This is an unofficial fan study. No rights in ONE PIECE are granted. Check the <a href="#credits">third-party credits</a> and all applicable rights before reuse. Original exercises and feedback are welcome. See <a href="#contribute">how to contribute</a>.</p>
+<div class="ends"><a href="#contribute">← 一起改进</a><a href="#skill-license">Skill 许可 →</a></div></article>
+<article id="skill-license" data-name="Skill 许可" hidden><div class="source"><small>WATER SEVEN　/　06:41</small><a href="skills/blender-one-take/LICENSE" download>下载原文 ↓</a></div><h1>Blender One Take  ·  非商业使用许可 1.0</h1>
+<p>Noncommercial source-available license 1.0</p>
+<p>本许可适用于 Blender One Take 作者及贡献者有权许可的 Skill 说明、脚本、参考文档、模板与示例工程。</p>
+<p>你可以免费阅读、运行、复制、修改并在非商业场景中免费分享原件或改编版。</p>
+<p>再传播时请保留本许可和项目名，注明来源仓库的完整链接，说明所作改动，保留已有署名。</p>
+<p>不得售卖、收费提供下载、以付费课程或会员资源分发，或将受许可的内容用于广告、商业委托、收费服务等商业用途。其他用途须另行获得相应权利人的明确许可。</p>
+<p>许可不限制一般方法、事实、依法享有的权利或你独立完成的新内容。你使用此工具的行为仍受上述非商业范围约束。</p>
+<p>第三方材料、工具及其许可证继续独立适用。本许可不授予商标权，不暗示任何背书。按现状提供，不作担保，适用法律另有规定的除外。</p>
+<p>无需 Star 即可使用。以上中文条款为准。</p>
+<p>Free to study, run, copy, adapt and share at no charge for noncommercial purposes.</p>
+<p>Retain this notice and existing credits, name the project, link the source repository and mark changes.</p>
+<p>No sale, paywalls, paid courses, client work, advertising or other commercial use without separate permission.</p>
+<p>Independent works, general methods, rights under law and third-party licenses are unaffected. Provided as is.</p>
+<p>The Chinese text governs. A star is appreciated and never required.</p>
+<div class="ends"><a href="#english">← In English</a><a href="#intro">回到首页 ↑</a></div></article></section></main>
+<button class="top">返回目录 ↑</button>
+<dialog><img alt="放大图"><button aria-label="关闭图片"></button></dialog>
+<script>
+const $=q=>document.querySelector(q),arr=q=>Array.from(document.querySelectorAll(q));
+const contents=$('aside'),menu=$('.links button'),box=$('dialog');
+function toggleNav(show){contents.classList.toggle('shown',show);menu.setAttribute('aria-expanded',String(show));menu.textContent=show?'收起':'目录'}
+function openChapter(){
+ let item=arr('article').find(s=>s.id===location.hash.slice(1))||$('article');
+ arr('article').forEach(s=>s.hidden=s!==item);
+ document.title=item.dataset.name+' · 七水之都 06:41';
+ arr('nav a').forEach(a=>{if(a.hash==='#'+item.id){a.setAttribute('aria-current','page');if(a.offsetTop<contents.scrollTop||a.offsetTop>contents.scrollTop+contents.clientHeight-35)contents.scrollTop=a.offsetTop-90}else{a.removeAttribute('aria-current')}});
+ toggleNav(false);window.scrollTo(0,0)
+}
+menu.onclick=()=>toggleNav(!contents.classList.contains('shown'));
+arr('nav a').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)openChapter()});
+$('.top').onclick=()=>{scrollTo(0,0);toggleNav(true)};
+window.addEventListener('scroll',()=>document.body.classList.toggle('deep',scrollY>550),{passive:true});
+window.addEventListener('hashchange',openChapter);
+arr('pre').forEach(p=>{
+ let b=document.createElement('button');b.className='copy';b.type='button';b.textContent='复制';
+ b.onclick=async()=>{
+  let value=p.querySelector('code').textContent.trimEnd();
+  try{await navigator.clipboard.writeText(value);b.textContent='已复制'}
+  catch(e){const range=document.createRange(),s=window.getSelection();range.selectNodeContents(p.querySelector('code'));s.removeAllRanges();s.addRange(range);const copied=document.execCommand('copy');b.textContent=copied?'已复制':'已选中，请手动复制'}
+  setTimeout(()=>b.textContent='复制',2200)
+ };
+ p.appendChild(b)
+});
+arr('article img').forEach(i=>{
+ if(i.closest('a'))return;
+ i.tabIndex=0;i.setAttribute('role','button');i.onclick=()=>{$('dialog img').src=i.src;$('dialog img').alt=i.alt;$('dialog button').textContent=i.alt+'　·　关闭 ×';box.showModal()};
+ i.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();i.click()}}
+});
+box.onclick=()=>box.close();
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+openChapter();
+</script></body></html>

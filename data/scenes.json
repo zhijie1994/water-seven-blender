@@ -1,0 +1,392 @@
+[
+ {
+  "file": "WaterSeven.blend",
+  "sha256": "320e7a59145fdfc68e19ab99779b4294df2417440cc319fe9e01bc4e634e86b4",
+  "metrics": {
+   "objects": 1119,
+   "meshes": 1032,
+   "materials": 220,
+   "verts": 1970095,
+   "shapes": 323,
+   "actions": 285,
+   "cams": 9,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 6,
+   "geometry": "0d838c0284b339ba0ae2ab98d48d18450e3fc16df7b5a37c19a31aebf9e62bf6"
+  },
+  "sounds": 1,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ },
+ {
+  "file": "WaterSeven_Film.blend",
+  "sha256": "cbe343de5cd0138347b59656a45fbe7524145fe3197131f37d1d65c6302f693d",
+  "metrics": {
+   "objects": 1119,
+   "meshes": 1032,
+   "materials": 220,
+   "verts": 1970095,
+   "shapes": 323,
+   "actions": 285,
+   "cams": 9,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 10,
+   "geometry": "0d838c0284b339ba0ae2ab98d48d18450e3fc16df7b5a37c19a31aebf9e62bf6"
+  },
+  "sounds": 5,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ },
+ {
+  "file": "WaterSeven_Survey.blend",
+  "sha256": "892b26c29df377034fb0cc2e67a2bde3e6c1506892fa8af43e020d896a689506",
+  "metrics": {
+   "objects": 1123,
+   "meshes": 1034,
+   "materials": 40,
+   "verts": 1973383,
+   "shapes": 323,
+   "actions": 285,
+   "cams": 10,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 6,
+   "geometry": "158cb636320c0a97cbf6272b6d4292ca0ab85902bd6eefda5a6d470a1aec4fe8"
+  },
+  "sounds": 1,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ },
+ {
+  "file": "01_layout.blend",
+  "sha256": "bd196304388dbef3bc6739e1ef5212d1a741188d436addf5bbc662086c3b0006",
+  "metrics": {
+   "objects": 119,
+   "meshes": 109,
+   "materials": 21,
+   "verts": 199867,
+   "shapes": 47,
+   "actions": 111,
+   "cams": 9,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 1,
+   "geometry": "95f3d70c3c31b794a0ff101c875741e91652958f73af41096fd3323c6ab6e334"
+  },
+  "sounds": 0,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ },
+ {
+  "file": "02_sunny.blend",
+  "sha256": "da8548ad28622dd7987e2aab10d0a13ba60def1cc0cc4bb571891bab1178162c",
+  "metrics": {
+   "objects": 375,
+   "meshes": 356,
+   "materials": 153,
+   "verts": 759700,
+   "shapes": 135,
+   "actions": 151,
+   "cams": 9,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 5,
+   "geometry": "15533c492fd8275863043040c31592bd5825d1529dd7060438eb8eefeb7b8172"
+  },
+  "sounds": 0,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ },
+ {
+  "file": "03_berth.blend",
+  "sha256": "8468c4d859db3d49a3942ae566df01767ef521bdcb38b2241067dae2096c6369",
+  "metrics": {
+   "objects": 457,
+   "meshes": 438,
+   "materials": 198,
+   "verts": 1213348,
+   "shapes": 151,
+   "actions": 171,
+   "cams": 9,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 5,
+   "geometry": "f16f45cda9224af50a60734278090e954247d45874e126f3f3de7f0bdaa44144"
+  },
+  "sounds": 0,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ },
+ {
+  "file": "04_docks.blend",
+  "sha256": "aea4a752cb5cf9bdaa086b1fec574ff8f641f1403152b749f9d617d816fd323a",
+  "metrics": {
+   "objects": 481,
+   "meshes": 453,
+   "materials": 206,
+   "verts": 1527791,
+   "shapes": 151,
+   "actions": 171,
+   "cams": 9,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 5,
+   "geometry": "96134357ed9b233d9dabf47cd5e15913a4777c5bbdfc24d1cfcee22933978615"
+  },
+  "sounds": 0,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ },
+ {
+  "file": "05_fleet.blend",
+  "sha256": "300f4ba51c7840fc3f9711dc199501607d5e412c16bc68485e9fe9c7d4c51863",
+  "metrics": {
+   "objects": 708,
+   "meshes": 626,
+   "materials": 218,
+   "verts": 1706625,
+   "shapes": 253,
+   "actions": 248,
+   "cams": 9,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 5,
+   "geometry": "8285a7e8316b7969c6d64c99ff50c42e5c8513ec9d9128aec71de9dd12ed002d"
+  },
+  "sounds": 0,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ },
+ {
+  "file": "06_dawn.blend",
+  "sha256": "400498173301b967e00159156b567a02961124565cb059e63316f181da78fac3",
+  "metrics": {
+   "objects": 1117,
+   "meshes": 1032,
+   "materials": 220,
+   "verts": 1959851,
+   "shapes": 323,
+   "actions": 283,
+   "cams": 9,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 5,
+   "geometry": "70a0afd06b426d6c3dabb939b588721a72b3cd3068451c252be25e22ea84399d"
+  },
+  "sounds": 0,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ },
+ {
+  "file": "07_steady.blend",
+  "sha256": "aedc7bcf644f272aa5648959bf08ba98b5a837fd48cffd8e2a1c2058074b71c1",
+  "metrics": {
+   "objects": 1119,
+   "meshes": 1032,
+   "materials": 220,
+   "verts": 1969327,
+   "shapes": 323,
+   "actions": 283,
+   "cams": 9,
+   "range": [
+    1,
+    240
+   ],
+   "fps": 24.0,
+   "res": [
+    3840,
+    2160,
+    100
+   ],
+   "shutter": 0.5,
+   "view": "AgX",
+   "engine": "CYCLES",
+   "textures_and_audio": 6,
+   "geometry": "f6af86a4c44700b3688d90f8141fd0aa138e7a0a8c0753e80559bb0b7deb2bf5"
+  },
+  "sounds": 1,
+  "packed": true,
+  "camera_sample_frames": [
+   1,
+   49,
+   121,
+   143,
+   193,
+   240
+  ],
+  "source_matches": true
+ }
+]
